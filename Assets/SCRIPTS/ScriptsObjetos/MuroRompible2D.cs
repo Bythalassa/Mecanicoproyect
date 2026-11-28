@@ -1,7 +1,7 @@
 
 using UnityEngine;
 
-public class MuroRompible2D : MonoBehaviour, IDamageable, IBreakWall
+public class MuroRompible2D : MonoBehaviour, IBreakWall 
 {
     [Header("Resistencia del muro")]
     [SerializeField] private float vidaMaxima = 10f;
@@ -32,14 +32,8 @@ public class MuroRompible2D : MonoBehaviour, IDamageable, IBreakWall
         }
     }
 
-    // Interfaz IDamageable
-    public void TakeDamage()
-    {
-        RecibirDanio(danioPorInterfaz);
-    }
-
-    // Interfaz IBreakWall
-    public void Attack2()
+    // Interfaz IBreakWall 
+    public void AttackWall()
     {
         RecibirDanio(danioPorInterfaz);
     }
@@ -52,4 +46,5 @@ public class MuroRompible2D : MonoBehaviour, IDamageable, IBreakWall
 
         Destroy(gameObject);
     }
+
 }

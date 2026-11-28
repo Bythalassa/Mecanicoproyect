@@ -52,6 +52,10 @@ public class ClocksiniesterInputController : MonoBehaviour
     
      */
 
+    [Header("BreakWall")]
+    [SerializeField] private float ImpactRadious = 0.5f;
+    [SerializeField] private float danio = 10f;
+
     [SerializeField] private float bulletSpeed = 10f;
 
     private Vector2 aimDir = Vector2.right;
@@ -136,12 +140,33 @@ public class ClocksiniesterInputController : MonoBehaviour
 
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0);
         rb.AddForce(Vector2.up * punchForce, ForceMode2D.Impulse);
+
+        Collider2D[] Coll = Physics2D.OverlapCircleAll(transform.position, ImpactRadious);
+
+        foreach (Collider2D coll in Coll)
+        {
+            if (coll.gameObject.GetComponent<IBreakWall>() != null)
+            {
+                coll.gameObject.GetComponent<IBreakWall>().AttackWall();
+            }
+        }
     }
 
     private void Spin()
     {
         canSpin = true;
-        rb.AddForce(new Vector2(MoveInput * SpinForce, 0f), ForceMode2D.Force);
+      
+        rb.AddForce(new Vector2(MoveInput * SpinForce, 5f), ForceMode2D.Force);
+
+        Collider2D[] Coll = Physics2D.OverlapCircleAll(transform.position, ImpactRadious);
+
+        foreach (Collider2D coll in Coll)
+        {
+            if (coll.gameObject.GetComponent<IBreakWall>() != null)
+            {
+                coll.gameObject.GetComponent<IBreakWall>().AttackWall();
+            }
+        }
 
         OnCSSpin?.Invoke(true);
     }

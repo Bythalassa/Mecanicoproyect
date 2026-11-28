@@ -1,11 +1,8 @@
 public interface IDamageable
 {        //ADD KNOCKBACKs
-
     void TakeDamage()
     {
-
         
-
 
 
     } 
@@ -28,5 +25,7 @@ public interface ISlowdownable
 
 public interface IBreakWall
 {
-    void Attack2();
+    void AttackWall();
+
+
 }

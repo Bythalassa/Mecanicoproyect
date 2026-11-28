@@ -19,7 +19,6 @@ public class AimController : MonoBehaviour
     void Update()
     {
         Vector2 aim = AimDirection();
-        Debug.Log(aim);
 
         if (aim != currentAim)
         {

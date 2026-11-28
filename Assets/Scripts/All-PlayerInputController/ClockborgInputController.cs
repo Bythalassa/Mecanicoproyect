@@ -17,8 +17,7 @@ public class ClockborgInputController : MonoBehaviour
     public float MoveInput;
     [SerializeField] private Transform groundCheck;
     [SerializeField] private float groundCheckRadius = 0.15f;
-    [SerializeField] private LayerMask groundLayer;      
-
+    [SerializeField] private LayerMask groundLayer;
 
     [Header("Jump Cut")]
     [SerializeField] private float jumpCutMultiplier = 0.1f;
@@ -26,8 +25,11 @@ public class ClockborgInputController : MonoBehaviour
     [Header("Spin")]
     [SerializeField] private int SpinForce = 20;
     private bool airPunchUsed;
-
     private bool canSpin;
+
+    [Header("BreakWall")]
+    [SerializeField] private float ImpactRadious = 0.15f;
+    [SerializeField] private float danio = 10f;
 
     private Rigidbody2D rb;
 
@@ -74,7 +76,7 @@ public class ClockborgInputController : MonoBehaviour
     {
         rb.linearVelocity = new Vector2(MoveInput * speed, rb.linearVelocity.y);
 
-        if ( canSpin )
+        if (canSpin)
             rb.AddForce(new Vector2(MoveInput * SpinForce, 0f), ForceMode2D.Force);
 
         bool grounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
@@ -118,12 +120,34 @@ public class ClockborgInputController : MonoBehaviour
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0);
         rb.AddForce(Vector2.up * PunchjumpForce, ForceMode2D.Impulse);
 
+        Collider2D[] Coll = Physics2D.OverlapCircleAll(transform.position, ImpactRadious);
+
+        foreach (Collider2D coll in Coll)
+        {
+            if (coll.gameObject.GetComponent<IBreakWall>() != null)
+            {
+                coll.gameObject.GetComponent<IBreakWall>().AttackWall();
+            }
+        }
+
     }
 
     private void Spin()
     {
         canSpin = true;
+
+        Collider2D[] Coll = Physics2D.OverlapCircleAll(transform.position, ImpactRadious);
+
+        foreach (Collider2D coll in Coll)
+        {
+            if (coll.gameObject.GetComponent<IBreakWall>() != null)
+            {
+                coll.gameObject.GetComponent<IBreakWall>().AttackWall();
+            }
+        }
+
         OnSpin?.Invoke(true);
+   
     }
 
     private void StopSpinAnimation()
