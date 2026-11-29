@@ -12,6 +12,7 @@ public class InputClocksiniesterController
     public static Action<Vector2> OnWalkUpsidedown;
     public static Action OnCSShortJump;
     public static Action OnPunchImpulse;
+    public static Action OnPunchImpulseFinish;
     public static Action OnCSSpin;
     public static Action OnCSSpinFinish;
     public static Action OnAttack;
@@ -30,6 +31,7 @@ public class InputClocksiniesterController
         inputs.Clocksiniester.WalkUpsidedown.canceled += OnWalkUpsidedownCanceled;
         inputs.Clocksiniester.Jump.performed += OnShortJumpPerformed;
         inputs.Clocksiniester.PunchImpulse.performed += OnPunchImpulsePerformed;
+        inputs.Clocksiniester.PunchImpulse.canceled += OnPunchImpulseCanceled;
         inputs.Clocksiniester.Spin.performed += OnSpinPerformed;
         inputs.Clocksiniester.Spin.canceled += OnSpinCanceled;
         inputs.Clocksiniester.Attack.performed += OnAttackPerformed;
@@ -62,6 +64,12 @@ public class InputClocksiniesterController
     {
         OnPunchImpulse?.Invoke();
     }
+
+    private static void OnPunchImpulseCanceled(InputAction.CallbackContext context)
+    {
+        OnPunchImpulseFinish.Invoke();
+    }
+
     private static void OnSpinPerformed(InputAction.CallbackContext context)
     {
         OnCSSpin?.Invoke();

@@ -187,6 +187,13 @@ MonoBehaviour:
     m_Bits: 64
   jumpCutMultiplier: 0.1
   SpinForce: 40
+  destructible:
+    serializedVersion: 2
+    m_Bits: 128
+  ImpactRadious: 1.75
+  danio: 10
+  offsetImpacto: {x: 0, y: 0}
+  escalarConTransform: 0
 --- !u!50 &1174863678047365929
 Rigidbody2D:
   serializedVersion: 5

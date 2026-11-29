@@ -161,6 +161,13 @@ MonoBehaviour:
   AttackRadius: 10
   balaMetalicaPrefab: {fileID: 6551829015934130627, guid: d1bf1e4d106d4a944a09a1aef05dce19, type: 3}
   bulletSpeed: 10
+  destructible:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  ImpactRadious: 1.75
+  danio: 10
+  offsetImpacto: {x: 0, y: 0}
+  escalarConTransform: 0
 --- !u!50 &1747359758834329266
 Rigidbody2D:
   serializedVersion: 5

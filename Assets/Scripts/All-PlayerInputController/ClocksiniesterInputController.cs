@@ -22,7 +22,7 @@ public class ClocksiniesterInputController : MonoBehaviour
 
     [Header("Spin")]
     [SerializeField] private int SpinForce = 20;
-    private bool canSpin;
+    private bool canSpin2;
     private bool airPunchUsed;
 
     [SerializeField] private float jumpCutMultiplier = 2f;
@@ -52,18 +52,31 @@ public class ClocksiniesterInputController : MonoBehaviour
     
      */
 
-    [Header("BreakWall")]
-    [SerializeField] private float ImpactRadious = 0.5f;
-    [SerializeField] private float danio = 10f;
-
     [SerializeField] private float bulletSpeed = 10f;
-
     private Vector2 aimDir = Vector2.right;
+
+
+    [Header("BreakWall")]
+    [SerializeField] private LayerMask destructible = ~0;
+    [SerializeField] private float ImpactRadious = 1.75f;
+    [SerializeField] private float danio = 10f;
+    [SerializeField] private Vector2 offsetImpacto = Vector2.zero;
+    [SerializeField] private bool escalarConTransform = false;
+    private bool canBreak;
+
+    private Vector2 CentroImpacto => (Vector2)transform.position + offsetImpacto;
+    //  lossyScale es la escala final del objeto en el mundo, contando también la escala de todos sus padres.
+    private float RadioReal => escalarConTransform
+    ? ImpactRadious * (transform.lossyScale.x < 0 ? -transform.lossyScale.x : transform.lossyScale.x)
+    : ImpactRadious;
+
+
     private void OnEnable()
     {
         InputClocksiniesterController.OnWalkUpsidedown += Move;
         InputClocksiniesterController.OnCSShortJump += Jump;
         InputClocksiniesterController.OnPunchImpulse += PunchImpulse;
+        InputClocksiniesterController.OnPunchImpulseFinish += StopPunchImpulse;
         InputClocksiniesterController.OnCSSpin += Spin;
         InputClocksiniesterController.OnAttack += Attack;
         InputClocksiniesterController.OnSpeedGear += SpeedGear;
@@ -81,6 +94,7 @@ public class ClocksiniesterInputController : MonoBehaviour
         InputClocksiniesterController.OnWalkUpsidedown -= Move;
         InputClocksiniesterController.OnCSShortJump -= Jump;
         InputClocksiniesterController.OnPunchImpulse -= PunchImpulse;
+        InputClocksiniesterController.OnPunchImpulseFinish -= StopPunchImpulse;
         InputClocksiniesterController.OnCSSpin -= Spin;
         InputClocksiniesterController.OnAttack -= Attack;
         InputClocksiniesterController.OnSpeedGear -= SpeedGear;
@@ -112,6 +126,10 @@ public class ClocksiniesterInputController : MonoBehaviour
             OnGround?.Invoke(grounded);
         }
 
+        if (canBreak)
+        {
+            RomperMuro();
+        }
     }
 
     private void Move(Vector2 input)
@@ -130,7 +148,6 @@ public class ClocksiniesterInputController : MonoBehaviour
         {
             rb.AddForce(Vector2.down * rb.linearVelocity.y * (1 - jumpCutMultiplier), ForceMode2D.Impulse);
         }
-
     }
 
     private void PunchImpulse()
@@ -140,41 +157,40 @@ public class ClocksiniesterInputController : MonoBehaviour
 
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0);
         rb.AddForce(Vector2.up * punchForce, ForceMode2D.Impulse);
+        canBreak = true;
+    }
 
-        Collider2D[] Coll = Physics2D.OverlapCircleAll(transform.position, ImpactRadious);
-
-        foreach (Collider2D coll in Coll)
-        {
-            if (coll.gameObject.GetComponent<IBreakWall>() != null)
-            {
-                coll.gameObject.GetComponent<IBreakWall>().AttackWall();
-            }
-        }
+    private void StopPunchImpulse()
+    {
+        canBreak = false;
     }
 
     private void Spin()
     {
-        canSpin = true;
-      
+        canSpin2 = true;
         rb.AddForce(new Vector2(MoveInput * SpinForce, 5f), ForceMode2D.Force);
-
-        Collider2D[] Coll = Physics2D.OverlapCircleAll(transform.position, ImpactRadious);
-
-        foreach (Collider2D coll in Coll)
-        {
-            if (coll.gameObject.GetComponent<IBreakWall>() != null)
-            {
-                coll.gameObject.GetComponent<IBreakWall>().AttackWall();
-            }
-        }
-
+        canBreak = true;
         OnCSSpin?.Invoke(true);
     }
 
     private void StopSpinAnimation()
     {
-        canSpin = false;
+        canSpin2 = false;
+        canBreak = false;
         OnCSSpin?.Invoke(false);
+    }
+
+    private void RomperMuro()
+    {
+        Collider2D[] Coll = Physics2D.OverlapCircleAll(CentroImpacto, RadioReal, destructible);
+
+        foreach (Collider2D coll in Coll)
+        {
+            if (coll.gameObject.GetComponent<IBreakWall>() != null)
+            {
+                coll.gameObject.GetComponent<IBreakWall>().AttackWall();
+            }
+        }
     }
 
     private void UpdateAim(Vector2 dir)

@@ -4,7 +4,6 @@
 using System;
 using UnityEngine;
 
-
 public class ClockborgInputController : MonoBehaviour
 {
     [Header("Movement")]
@@ -28,8 +27,18 @@ public class ClockborgInputController : MonoBehaviour
     private bool canSpin;
 
     [Header("BreakWall")]
-    [SerializeField] private float ImpactRadious = 0.15f;
+    [SerializeField] private LayerMask destructible = ~0;
+    [SerializeField] private float ImpactRadious = 1.75f;
     [SerializeField] private float danio = 10f;
+    [SerializeField] private Vector2 offsetImpacto = Vector2.zero;
+    [SerializeField] private bool escalarConTransform = false;
+    private bool canBreak;
+
+    private Vector2 CentroImpacto => (Vector2)transform.position + offsetImpacto;
+    //  lossyScale es la escala final del objeto en el mundo, contando también la escala de todos sus padres.
+    private float RadioReal => escalarConTransform
+    ? ImpactRadious * (transform.lossyScale.x < 0 ? -transform.lossyScale.x : transform.lossyScale.x)
+    : ImpactRadious;
 
     private Rigidbody2D rb;
 
@@ -46,6 +55,7 @@ public class ClockborgInputController : MonoBehaviour
         InputClockborgController.OnMovement += Move;
         InputClockborgController.OnCBShortJump += Jump;
         InputClockborgController.OnCBPunchImpulse += PunchImpulse;
+        InputClockborgController.OnCBPunchImpulseFinish += StopPunchImpulse;
         InputClockborgController.OnCBSpin += Spin;
         InputClockborgController.OnCallBirdbot += Call;
         InputClockborgController.OnCBSpinFinish += StopSpinAnimation;
@@ -60,7 +70,9 @@ public class ClockborgInputController : MonoBehaviour
         InputClockborgController.OnMovement -= Move;
         InputClockborgController.OnCBShortJump -= Jump;
         InputClockborgController.OnCBPunchImpulse -= PunchImpulse;
+        InputClockborgController.OnCBPunchImpulseFinish -= StopPunchImpulse;
         InputClockborgController.OnCBSpin -= Spin;
+        InputClockborgController.OnCallBirdbot -= Call;
         InputClockborgController.OnCBSpinFinish -= StopSpinAnimation;
 
         MoveInput = InputClockborgController.GetActualWalkDir().x;
@@ -92,6 +104,11 @@ public class ClockborgInputController : MonoBehaviour
             OnLand?.Invoke(grounded);
         }
 
+        if (canBreak)
+        {
+            RomperMuro();
+        }
+
     }
 
     private void Move(Vector2 input)
@@ -114,51 +131,63 @@ public class ClockborgInputController : MonoBehaviour
 
     private void PunchImpulse()
     {
+        canBreak = true;
+
         if (!IsOnLand && airPunchUsed) return;
         if (!IsOnLand) airPunchUsed = true;
 
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0);
         rb.AddForce(Vector2.up * PunchjumpForce, ForceMode2D.Impulse);
 
-        Collider2D[] Coll = Physics2D.OverlapCircleAll(transform.position, ImpactRadious);
-
-        foreach (Collider2D coll in Coll)
-        {
-            if (coll.gameObject.GetComponent<IBreakWall>() != null)
-            {
-                coll.gameObject.GetComponent<IBreakWall>().AttackWall();
-            }
-        }
-
     }
+
+    private void StopPunchImpulse()
+    {               
+        canBreak = false; 
+    }
+
 
     private void Spin()
     {
+        Debug.Log("SPIN ON");
+        canBreak = true;
         canSpin = true;
 
-        Collider2D[] Coll = Physics2D.OverlapCircleAll(transform.position, ImpactRadious);
-
-        foreach (Collider2D coll in Coll)
-        {
-            if (coll.gameObject.GetComponent<IBreakWall>() != null)
-            {
-                coll.gameObject.GetComponent<IBreakWall>().AttackWall();
-            }
-        }
-
         OnSpin?.Invoke(true);
-   
     }
 
     private void StopSpinAnimation()
     {
+        Debug.Log("SPIN OFF");
         canSpin = false;
+        canBreak = false;
         OnSpin?.Invoke(false);
     }
 
     private void Call()
     {
         OnCallBirdbot?.Invoke();
+    }
+
+    private void RomperMuro()
+    {
+        foreach (Collider2D coll in Physics2D.OverlapCircleAll(CentroImpacto, RadioReal, destructible))
+        {
+            IBreakWall muro = coll.GetComponentInParent<IBreakWall>();
+            if (muro != null) muro.AttackWall();
+        }
+
+        /*
+        Collider2D[] Coll = Physics2D.OverlapCircleAll(CentroImpacto, RadioReal, destructible);
+
+        foreach (Collider2D coll in Coll)
+        {
+            if (coll.gameObject.GetComponent<IBreakWall>() != null)
+            {
+                coll.gameObject.GetComponent<IBreakWall>().AttackWall();
+            }
+        }*/
+
     }
 
 

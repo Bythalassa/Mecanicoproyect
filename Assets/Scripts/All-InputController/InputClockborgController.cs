@@ -12,6 +12,7 @@ public class InputClockborgController
     public static Action<Vector2> OnMovement;
     public static Action OnCBShortJump;
     public static Action OnCBPunchImpulse;
+    public static Action OnCBPunchImpulseFinish;
     public static Action OnCBSpin;
     public static Action OnCBSpinFinish;
     public static Action OnCallBirdbot;
@@ -32,6 +33,7 @@ public class InputClockborgController
         inputs.Clockborg.Movement.canceled += OnMovementCanceled;
         inputs.Clockborg.Jump.performed += OnJumpPerformed;
         inputs.Clockborg.PunchImpulse.performed += OnPunchImpulse;
+        inputs.Clockborg.PunchImpulse.canceled += OnPunchImpulseCanceled;
         inputs.Clockborg.Spin.performed += OnSpinPerformed;
         inputs.Clockborg.Spin.canceled += OnSpinCanceled;
         inputs.Clockborg.CallBirdbot.performed += OnCallBirdbotPerformed;
@@ -64,6 +66,13 @@ public class InputClockborgController
     {
         OnCBPunchImpulse?.Invoke();
     }
+
+    private static void OnPunchImpulseCanceled(InputAction.CallbackContext context)
+    {
+        OnCBPunchImpulseFinish?.Invoke();
+    }
+
+
     private static void OnSpinPerformed(InputAction.CallbackContext context)
     {
         OnCBSpin?.Invoke();
