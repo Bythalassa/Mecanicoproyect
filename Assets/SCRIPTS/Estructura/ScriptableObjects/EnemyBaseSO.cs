@@ -1,7 +1,17 @@
 using UnityEngine;
 
+
 public class EnemyBaseSO : ScriptableObject
 {
-    // Clase base para los datos de los enemigos.
-    // Sus propiedades se completaran posteriormente.
+    public bool IsBoos;
+
+    public float vida;
+    public Transform referenceShootPoint;
+
+    public float FollowDistance;
+    public float AttackDistance;
+    public float BeforeRepositioningMaxTime;
+    public float BeforeAttackgMaxTime;
+    public float BeforeMovingMaxAttack;
+
 }

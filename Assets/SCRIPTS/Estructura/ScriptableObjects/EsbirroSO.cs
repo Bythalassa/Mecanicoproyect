@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class EsbirroSO : EnemyBaseSO
+public class EsbirroSO : ScriptableObject
 {
     // Datos particulares de los esbirros.
     // Pendiente: configurar separacion,

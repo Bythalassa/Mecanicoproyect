@@ -1,9 +1,7 @@
 using UnityEngine;
 
-public class MiniBossSO : EnemyBaseSO
+[CreateAssetMenu(fileName = "MiniBossSO", menuName = "Scriptable Objects/MiniBossSO")]
+public class MiniBossSO : ScriptableObject
 {
-    // Datos particulares del miniboss.
-
-    // Pendiente: configurar distancia de movimiento
-    // y referencias a sus cuatro ataques.
+    
 }
