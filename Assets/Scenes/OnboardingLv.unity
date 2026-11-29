@@ -2555,13 +2555,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Clocksiniester
       objectReference: {fileID: 0}
+    - target: {fileID: 4613100013090872685, guid: 604b303c79424a64fb7b5fd1bf1689b0, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4764386115866066355, guid: 604b303c79424a64fb7b5fd1bf1689b0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -3.08
       objectReference: {fileID: 0}
     - target: {fileID: 4764386115866066355, guid: 604b303c79424a64fb7b5fd1bf1689b0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -1.81
       objectReference: {fileID: 0}
     - target: {fileID: 4764386115866066355, guid: 604b303c79424a64fb7b5fd1bf1689b0, type: 3}
       propertyPath: m_LocalPosition.z
@@ -7298,7 +7302,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5834388454923709252, guid: 18e4d582503403d42806dc292d739d4c, type: 3}
       propertyPath: m_LocalScale.x
-      value: 50.798256
+      value: 32.805885
       objectReference: {fileID: 0}
     - target: {fileID: 5834388454923709252, guid: 18e4d582503403d42806dc292d739d4c, type: 3}
       propertyPath: m_LocalPosition.x

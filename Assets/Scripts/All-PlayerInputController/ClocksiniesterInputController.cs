@@ -34,6 +34,7 @@ public class ClocksiniesterInputController : MonoBehaviour
     public static Action<bool> OnCSSpin;
 
     [Header("Combat")]
+    public Transform puntoDisparo;
     public float AttackRadius;
     [SerializeField] private GameObject balaMetalicaPrefab;
     /*Información que deberia hacerse fetch desde un SO
@@ -108,6 +109,7 @@ public class ClocksiniesterInputController : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        puntoDisparo = GetComponentInChildren<Transform>();
     }
     private void FixedUpdate()
     {
@@ -200,11 +202,9 @@ public class ClocksiniesterInputController : MonoBehaviour
 
     private void Attack()
     {
-
-        Collider2D[] Coll = Physics2D.OverlapCircleAll(transform.position, AttackRadius);
-    
-            // cambiar el transform por un empty object que sea el punto de disparo y refereciarlo a aqui
-        GameObject bullet = Instantiate(balaMetalicaPrefab, transform.position, Quaternion.identity);
+        Collider2D[] Coll = Physics2D.OverlapCircleAll(puntoDisparo.transform.position, AttackRadius);
+        
+        GameObject bullet = Instantiate(balaMetalicaPrefab, puntoDisparo.transform.position, Quaternion.identity);
         bullet.GetComponent<Rigidbody2D>().linearVelocity = aimDir * bulletSpeed;
     
 
