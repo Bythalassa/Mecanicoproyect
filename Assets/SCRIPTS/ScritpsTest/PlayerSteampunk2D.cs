@@ -1,4 +1,5 @@
 
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -28,6 +29,10 @@ public class PlayerSteampunk2D : MonoBehaviour
     private float movimientoX;
     private float siguienteAtaque;
     private Vector3 escalaOriginal;
+    private bool estabaMoviendose;
+
+    public event Action OnSalto;
+    public event Action<bool> OnMovimiento;
 
     private void Awake()
     {
@@ -74,6 +79,14 @@ public class PlayerSteampunk2D : MonoBehaviour
         {
             movimientoX = 1f;
         }
+
+        bool estaMoviendose = movimientoX != 0f;
+
+        if (estaMoviendose != estabaMoviendose)
+        {
+            estabaMoviendose = estaMoviendose;
+            OnMovimiento?.Invoke(estaMoviendose);
+        }
     }
 
     private void Saltar()
@@ -93,6 +106,8 @@ public class PlayerSteampunk2D : MonoBehaviour
                 rb.linearVelocity.x,
                 fuerzaSalto
             );
+
+            OnSalto?.Invoke();
         }
     }
 
