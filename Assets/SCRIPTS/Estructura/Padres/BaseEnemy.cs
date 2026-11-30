@@ -123,7 +123,7 @@ public abstract class BaseEnemy : MonoBehaviour, IDamageable, ISlowdownable
         Vector2 movimiento = rb.position - posicionAnterior;
         posicionAnterior = rb.position;
 
-        if (movimiento.sqrMagnitude > 0.00001f)
+        if (movimiento != Vector2.zero)
             return movimiento.normalized;
 
         return Vector2.zero;

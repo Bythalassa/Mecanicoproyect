@@ -21,10 +21,12 @@ public class EnemyLife : MonoBehaviour
     {
         if (VidaActual <= 0) return;
 
-        VidaActual = Mathf.Max(VidaActual - cantidad, 0f);
+        VidaActual -= cantidad;
+        if (VidaActual < 0f) VidaActual = 0f;
+
         OnUpdatePerLife?.Invoke(Porcentaje);
 
-        if (VidaActual <= 0) OnMuerte?.Invoke();
+        if (VidaActual <= 0f) OnMuerte?.Invoke();
     }
 
     public void Curar(float cantidad)
