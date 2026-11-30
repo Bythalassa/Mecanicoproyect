@@ -1,5 +1,4 @@
-
-
+using System;
 using UnityEngine;
 
 public class VidaPlayerPrueba2D : MonoBehaviour, IDamageable
@@ -10,9 +9,17 @@ public class VidaPlayerPrueba2D : MonoBehaviour, IDamageable
 
     private float vidaActual;
 
+    // Evento que avisa cuando cambia la vida
+    public static event Action<float> OnVidaCambiada;
+
     private void Awake()
     {
         vidaActual = vidaMaxima;
+    }
+
+    private void Start()
+    {
+        OnVidaCambiada?.Invoke(ObtenerPorcentajeVida());
     }
 
     // Funcion de la interfaz IDamageable
@@ -29,6 +36,9 @@ public class VidaPlayerPrueba2D : MonoBehaviour, IDamageable
             vidaActual
         );
 
+        // Avisamos a los sistemas que escuchan el evento
+        OnVidaCambiada?.Invoke(ObtenerPorcentajeVida());
+
         if (vidaActual <= 0f)
         {
             Debug.Log("Player derrotado");
@@ -38,7 +48,6 @@ public class VidaPlayerPrueba2D : MonoBehaviour, IDamageable
         }
     }
 
-    // Devuelve el porcentaje de vida del jugador
     public float ObtenerPorcentajeVida()
     {
         if (vidaMaxima <= 0f)

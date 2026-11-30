@@ -4,11 +4,23 @@ using UnityEngine.UI;
 public class HUDVidaPlayer : MonoBehaviour
 {
     [Header("Referencias")]
-    [SerializeField] private VidaPlayerPrueba2D vidaJugador;
     [SerializeField] private Image barraVida;
 
-    private void Update()
+    private void OnEnable()
     {
-        barraVida.fillAmount = vidaJugador.ObtenerPorcentajeVida();
+        VidaPlayerPrueba2D.OnVidaCambiada += ActualizarBarra;
+    }
+
+    private void OnDisable()
+    {
+        VidaPlayerPrueba2D.OnVidaCambiada -= ActualizarBarra;
+    }
+
+    private void ActualizarBarra(float porcentajeVida)
+    {
+        if (barraVida != null)
+        {
+            barraVida.fillAmount = porcentajeVida;
+        }
     }
 }

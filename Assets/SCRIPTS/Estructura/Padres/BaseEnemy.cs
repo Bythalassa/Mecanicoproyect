@@ -1,8 +1,11 @@
-
+using System;
 using UnityEngine;
 
 public abstract class BaseEnemy : MonoBehaviour, IDamageable, ISlowdownable
 {
+    // Evento que avisa cuando un enemigo muere
+    public static event Action<BaseEnemy> OnEnemyKilled;
+
     [Header("Vida del enemigo")]
     [SerializeField] private float vidaMaxima = 100f;
     [SerializeField] private float danioRecibido = 10f;
@@ -58,6 +61,9 @@ public abstract class BaseEnemy : MonoBehaviour, IDamageable, ISlowdownable
 
         if (vidaActual <= 0f)
         {
+            // Avisamos que el enemigo ha muerto
+            OnEnemyKilled?.Invoke(this);
+
             SwitchTo(EnemyStates.OnDeath);
         }
     }
@@ -136,8 +142,6 @@ public abstract class BaseEnemy : MonoBehaviour, IDamageable, ISlowdownable
             puntoDisparo == null)
             return;
 
-        // El reloj del enemigo avanza mas lento
-        // cuando Speed Gear esta activado.
         tiempoAcumuladoAtaque +=
             Time.fixedDeltaTime *
             SpeedGearManager.VelocidadGlobal;
@@ -163,7 +167,6 @@ public abstract class BaseEnemy : MonoBehaviour, IDamageable, ISlowdownable
 
         proyectil.Inicializar(direccion.normalized);
 
-        // Evita acumular balas indefinidamente.
         Destroy(proyectil.gameObject, 5f);
 
         Debug.Log(name + " disparo su ataque");
