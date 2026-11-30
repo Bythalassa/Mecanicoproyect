@@ -213,7 +213,7 @@ public class ClocksiniesterInputController : MonoBehaviour
         {
             if (coll.gameObject.GetComponent<IDamageable>() != null)
             {
-                coll.gameObject.GetComponent<IDamageable>().TakeDamage();
+                coll.gameObject.GetComponent<IDamageable>().TakeDamage(4);
             }
         }
     }

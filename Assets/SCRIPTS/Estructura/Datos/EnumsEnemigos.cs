@@ -4,7 +4,6 @@ public enum RecoveryType
     EasyIn,
     EasyOut,
     EasyOutEasyIn,
-    EasyInEasyOut
 }
 
 public enum CooldownType
@@ -16,6 +15,7 @@ public enum CooldownType
 
 public enum EnemyStates
 {
+    Idle,
     Born,
     FoundPlayer,
     CycleAround,

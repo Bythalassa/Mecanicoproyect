@@ -7298,7 +7298,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5834388454923709252, guid: 18e4d582503403d42806dc292d739d4c, type: 3}
       propertyPath: m_LocalScale.x
-      value: 40.53589
+      value: 56.187084
       objectReference: {fileID: 0}
     - target: {fileID: 5834388454923709252, guid: 18e4d582503403d42806dc292d739d4c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -7496,8 +7496,8 @@ GameObject:
   - component: {fileID: 1438717631}
   - component: {fileID: 1438717632}
   - component: {fileID: 1438717635}
-  - component: {fileID: 1438717634}
   - component: {fileID: 1438717633}
+  - component: {fileID: 1438717637}
   m_Layer: 0
   m_Name: MiniBotPrueba
   m_TagString: Untagged
@@ -7517,7 +7517,9 @@ Transform:
   m_LocalPosition: {x: -0.06, y: 9.54, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1497502435}
+  - {fileID: 1737285534}
   m_Father: {fileID: 205883513}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 89.704}
 --- !u!212 &1438717631
@@ -7574,7 +7576,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 4.28, y: 4.84}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -7613,29 +7615,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d81d2968a311bf24cadca059ae3ce506, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyLife
---- !u!114 &1438717634
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1438717629}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d215f90e146bdd8478165f233d608577, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MiniBot
-  vidaMaxima: 100
-  danioRecibido: 10
-  cooldownFast: 0.5
-  cooldownMedium: 1
-  cooldownSlow: 2
-  jugador: {fileID: 0}
-  velocidadMovimiento: 3
-  distanciaAtaque: 1.2
-  prefabAtaque: {fileID: 0}
-  puntoDisparo: {fileID: 0}
-  estadoActual: 0
 --- !u!50 &1438717635
 Rigidbody2D:
   serializedVersion: 5
@@ -7702,13 +7681,45 @@ BoxCollider2D:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.49634132, y: 0.058236636}
     oldSize: {x: 4.28, y: 4.84}
-    newSize: {x: 1, y: 1}
+    newSize: {x: 4.28, y: 4.84}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
   m_Size: {x: 4.28, y: 4.84}
   m_EdgeRadius: 0
+--- !u!114 &1438717637
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1438717629}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d215f90e146bdd8478165f233d608577, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniBot
+  jugador: {fileID: 0}
+  capaEnemigos:
+    serializedVersion: 2
+    m_Bits: 0
+  cooldownFast: 0.5
+  cooldownMedium: 1.03
+  cooldownSlow: 2
+  recuperacionLenta: 0.05
+  recuperacionMedia: 0.15
+  pies: {fileID: 1737285534}
+  radioPies: 0.1
+  capaSuelo:
+    serializedVersion: 2
+    m_Bits: 0
+  datos: {fileID: 11400000, guid: 34fc01a986142974bad66afc7d6079a7, type: 2}
+  datosEsbirro: {fileID: 11400000, guid: fe5353c83d0c0354c84f978df8680772, type: 2}
+  puntoDisparo: {fileID: 1497502435}
+  jumpForce: 6
+  alturaParaSaltar: 1
+  tiempoEntreSaltos: 0.5
 --- !u!1 &1490562410
 GameObject:
   m_ObjectHideFlags: 0
@@ -7847,6 +7858,37 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &1497502434
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1497502435}
+  m_Layer: 0
+  m_Name: PuntoDisparo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1497502435
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1497502434}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.5, y: 2.19, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1438717630}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1520705575
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8556,6 +8598,37 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &1737285533
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1737285534}
+  m_Layer: 0
+  m_Name: pies
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1737285534
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1737285533}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1438717630}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1745074959
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8649,8 +8722,8 @@ Transform:
   m_GameObject: {fileID: 1770746370}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.70865, y: 3.128, z: 0}
-  m_LocalScale: {x: 0.30499667, y: 0.13425003, z: 1}
+  m_LocalPosition: {x: 1.95028, y: 3.128, z: 0}
+  m_LocalScale: {x: 0.7882517, y: 0.13425003, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1018048559}
@@ -8785,7 +8858,7 @@ Transform:
   m_GameObject: {fileID: 1820156860}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 37.7, y: 39.9, z: 0}
+  m_LocalPosition: {x: 62.78, y: 39.74, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -9846,7 +9919,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 6981917911667387239, guid: 32257ee2d38597b429b46cd9adcdc618, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -5.61
+      value: -15.43
       objectReference: {fileID: 0}
     - target: {fileID: 6981917911667387239, guid: 32257ee2d38597b429b46cd9adcdc618, type: 3}
       propertyPath: m_LocalPosition.y

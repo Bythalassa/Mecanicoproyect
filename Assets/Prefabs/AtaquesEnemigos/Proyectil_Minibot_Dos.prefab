@@ -13,9 +13,8 @@ GameObject:
   - component: {fileID: 1619796010465033711}
   - component: {fileID: 1299948985937649491}
   - component: {fileID: 6888196930954327813}
-  - component: {fileID: 5510393684528794823}
   m_Layer: 0
-  m_Name: AtaqueToxicBot
+  m_Name: Proyectil_Minibot_Dos
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -170,17 +169,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7b3a90406db95d419eda166e4aa9adb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProyectilEnemigoSpeedGear2D
-  velocidadBase: 4
+  datosProyectile: {fileID: 11400000, guid: b3e5131b03d59104ca5505e552e75188, type: 2}
   direccion: {x: -1, y: 0}
---- !u!114 &5510393684528794823
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9040751368335821940}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2d84db143725e5b45b4c691691eb7980, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EsbirroAtaqueUno

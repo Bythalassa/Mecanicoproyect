@@ -1,10 +1,7 @@
 public interface IDamageable
 {        //ADD KNOCKBACKs
-    void TakeDamage()
+    void TakeDamage(int damage)
     {
-        
-
-
     } 
 }
 
