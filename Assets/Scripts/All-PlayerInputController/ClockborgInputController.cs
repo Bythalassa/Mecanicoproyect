@@ -29,7 +29,6 @@ public class ClockborgInputController : MonoBehaviour
     [Header("BreakWall")]
     [SerializeField] private LayerMask destructible = ~0;
     [SerializeField] private float ImpactRadious = 1.75f;
-    [SerializeField] private float danio = 10f;
     [SerializeField] private Vector2 offsetImpacto = Vector2.zero;
     [SerializeField] private bool escalarConTransform = false;
     private bool canBreak;
