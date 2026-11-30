@@ -6,6 +6,7 @@ public class EnemyLife : MonoBehaviour
     public float VidaMaxima { get; private set; }
     public float VidaActual { get; private set; }
     public float Porcentaje => VidaMaxima > 0 ? VidaActual / VidaMaxima : 0f;
+    //get { return VidaMaxima > 0 ? VidaActual / VidaMaxima : 0f; }
 
     public event Action<float> OnUpdatePerLife; // envía el porcentaje (0..1)
     public event Action OnMuerte;
@@ -14,7 +15,9 @@ public class EnemyLife : MonoBehaviour
     {
         VidaMaxima = vidaMax;
         VidaActual = vidaMax;
+        //el 100% DEL 100%
         OnUpdatePerLife?.Invoke(1f);
+        //El 1f es 100% y va a devolver el float 100% al inicialziar 
     }
 
     public void RecibirDanio(float cantidad)
@@ -25,6 +28,7 @@ public class EnemyLife : MonoBehaviour
         if (VidaActual < 0f) VidaActual = 0f;
 
         OnUpdatePerLife?.Invoke(Porcentaje);
+        // cada  actualziacíón de vida retorna el porcentaje: VidaActual / VidaMaxima
 
         if (VidaActual <= 0f) OnMuerte?.Invoke();
     }
