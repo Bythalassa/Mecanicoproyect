@@ -1,6 +1,3 @@
-
-
-
 using UnityEngine;
 using MoreMountains.Feedbacks;
 
@@ -9,6 +6,7 @@ public class FeedbackFeelPlayer : MonoBehaviour
     [Header("Efectos FEEL")]
     [SerializeField] private MMF_Player feedbackSalto;
     [SerializeField] private MMF_Player feedbackMovimiento;
+    [SerializeField] private MMF_Player feedbackSonidoDanio;
 
     private MMF_Player feedbackDanio;
     private PlayerSteampunk2D controladorPlayer;
@@ -56,9 +54,10 @@ public class FeedbackFeelPlayer : MonoBehaviour
         if (vidaActual < vidaAnterior)
         {
             if (feedbackDanio != null)
-            {
                 feedbackDanio.PlayFeedbacks();
-            }
+
+            if (feedbackSonidoDanio != null)
+                feedbackSonidoDanio.PlayFeedbacks();
         }
 
         vidaAnterior = vidaActual;
@@ -67,16 +66,12 @@ public class FeedbackFeelPlayer : MonoBehaviour
     private void ReproducirFeedbackSalto()
     {
         if (feedbackSalto != null)
-        {
             feedbackSalto.PlayFeedbacks();
-        }
     }
 
     private void DetectarMovimiento(bool estaMoviendose)
     {
         if (estaMoviendose && feedbackMovimiento != null)
-        {
             feedbackMovimiento.PlayFeedbacks();
-        }
     }
 }
