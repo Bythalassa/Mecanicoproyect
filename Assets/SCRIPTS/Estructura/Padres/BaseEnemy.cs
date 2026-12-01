@@ -200,7 +200,6 @@ public abstract class BaseEnemy : MonoBehaviour, IDamageable, ISlowdownable
     protected void Patrullar()
     {
         float desplazamiento = rb.position.x - origenPatrullaX;
-        Debug.Log("desplazamiento: " + desplazamiento + " | rango: " + DataEsbirro.DistancetoMovearound + " | direccion: " + direccionPatrulla);
 
         if (desplazamiento >= DataEsbirro.DistancetoMovearound)
             direccionPatrulla = -1;

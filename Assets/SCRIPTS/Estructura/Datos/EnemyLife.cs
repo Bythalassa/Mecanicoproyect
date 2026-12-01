@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-
 public class EnemyLife : MonoBehaviour
 {
     public float VidaMaxima { get; private set; }
