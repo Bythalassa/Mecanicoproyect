@@ -17,4 +17,4 @@ MonoBehaviour:
   SeparationStrength: 1.5
   prefabAttack1: {fileID: 9040751368335821940, guid: 63e1cedc96e8e57428ea6b6aa17f731c, type: 3}
   prefabAttack2: {fileID: 9040751368335821940, guid: cd1a2a1b6170af646833e944f3ab7fc9, type: 3}
-  Level: LevelOne
+  Level: 1
