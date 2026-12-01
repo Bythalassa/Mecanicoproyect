@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 public abstract class BaseEnemy : MonoBehaviour, IDamageable, ISlowdownable
 {
+    #region VARS
     protected abstract EnemyBaseSO Data { get; }
     protected abstract EsbirroSO DataEsbirro { get; }
     protected abstract float VelocidadBase { get; }
@@ -30,12 +31,7 @@ public abstract class BaseEnemy : MonoBehaviour, IDamageable, ISlowdownable
     [SerializeField] private float cooldownSlow = 2f;
 
     [Header("Recuperación (porcentaje por segundo)")]
-    [SerializeField] private float recuperacionLenta = 0.05f;
-    [SerializeField] private float recuperacionMedia = 0.15f;
-    private bool recuperando;
-    private RecoveryType tipoRecuperacion;
-    private int etapa;
-    private float tiempoPausa;
+    protected EnemyRecovery recuperacion;
 
     [Header("Patrullaje")]
     private float origenPatrullaX;
@@ -48,6 +44,24 @@ public abstract class BaseEnemy : MonoBehaviour, IDamageable, ISlowdownable
 
     public static event System.Action<bool> IsMoving;
     private Vector2 posicionAnterior;
+
+    [Header("Superficies especiales")]
+    [SerializeField] private LayerMask capaColgable;
+    [SerializeField] private LayerMask capaPared;
+
+    protected bool colgado;
+    protected bool enPared;
+    private Vector2 normalPared = Vector2.up;
+    private float gravedadOriginal;
+
+    [Header("Caminar por paredes")]
+    [SerializeField] private float alturaCentro = 0.5f;
+
+    private int mascaraPared;
+    private float ladoActual;
+
+    #endregion VARS
+
     protected virtual void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -59,12 +73,30 @@ public abstract class BaseEnemy : MonoBehaviour, IDamageable, ISlowdownable
         vida.Inicializar(Data.vida);// la vida máxima sale del SO
         posicionAnterior = rb.position;
 
+        gravedadOriginal = rb.gravityScale;
+        rb.constraints = RigidbodyConstraints2D.FreezeRotation;
+        mascaraPared = LayerMask.GetMask();
+
+        recuperacion = GetComponent<EnemyRecovery>();
     }
 
     protected virtual void Start()
     {
         BuscarJugador();
         SwitchTo(EnemyStates.Idle);
+    }
+    protected virtual void OnEnable()
+    {
+        InputManagerController.OnCharacterChanged += AlCambiarPersonaje;
+    }
+
+    protected virtual void OnDisable()
+    {
+        InputManagerController.OnCharacterChanged -= AlCambiarPersonaje;
+    }
+    private void AlCambiarPersonaje(CharacterType tipo)
+    {
+        BuscarJugador();
     }
 
     protected void BuscarJugador()
@@ -75,7 +107,6 @@ public abstract class BaseEnemy : MonoBehaviour, IDamageable, ISlowdownable
             obj = GameObject.FindWithTag("Birdbot");
 
         jugador = obj != null ? obj.transform : null;
-
     }
 
     // -------------------SwitchCases--------------------------------
@@ -107,15 +138,6 @@ public abstract class BaseEnemy : MonoBehaviour, IDamageable, ISlowdownable
         SwitchTo(EnemyStates.OnDeath);
     }
 
-    // RECUPERACION PENDIENTE
-    protected virtual void SwitchTo(RecoveryType current)
-    {
-        tipoRecuperacion = current;
-        etapa = 0;
-        tiempoPausa = 0f;
-        recuperando = true;
-    }
-
     // -------------------funciones--------------------------------
 
     protected Vector2 ComprobarMovimiento()
@@ -145,7 +167,9 @@ public abstract class BaseEnemy : MonoBehaviour, IDamageable, ISlowdownable
     // PERSECUCION COMPARTIDA
     protected void PerseguirJugador()
     {
-        float lado = jugador.position.x > rb.position.x ? 1f : -1f;
+        Vector2 haciaJugador = (Vector2)jugador.position - rb.position;
+        float lado = Vector2.Dot(haciaJugador, transform.right) > 0f ? 1f : -1f;
+        //
         Mover(new Vector2(lado, 0f));
     }
 
@@ -176,6 +200,7 @@ public abstract class BaseEnemy : MonoBehaviour, IDamageable, ISlowdownable
     protected void Patrullar()
     {
         float desplazamiento = rb.position.x - origenPatrullaX;
+        Debug.Log("desplazamiento: " + desplazamiento + " | rango: " + DataEsbirro.DistancetoMovearound + " | direccion: " + direccionPatrulla);
 
         if (desplazamiento >= DataEsbirro.DistancetoMovearound)
             direccionPatrulla = -1;
@@ -197,83 +222,32 @@ public abstract class BaseEnemy : MonoBehaviour, IDamageable, ISlowdownable
 
     protected void Mover(Vector2 direccion)
     {
+        if (colgado) Soltarse();
+
+        ladoActual = direccion.x;
         float velocidad = VelocidadBase * SpeedGearManager.VelocidadGlobal;
-        rb.linearVelocity = new Vector2(direccion.x * velocidad, rb.linearVelocity.y);
-        Girar(direccion.x);
+
+        if (enPared)
+            rb.linearVelocity = (Vector2)transform.right * ladoActual * velocidad - (Vector2)transform.up * 2f;
+        else
+            rb.linearVelocity = new Vector2(ladoActual * velocidad, rb.linearVelocity.y);
+
+        Girar(ladoActual);
     }
 
     protected void Detener()
     {
-        rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+        if (colgado) return;
+        if (enPared)
+            rb.linearVelocity = Vector2.zero;
+        else
+            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
     }
 
     protected float DistanciaAlJugador()
-    {
-        return Vector2.Distance(rb.position, jugador.position);
-    }
+    {      return Vector2.Distance(rb.position, jugador.position);  }
     protected bool EstaEnSuelo()
-    {
-        return Physics2D.OverlapCircle(pies.position, radioPies, capaSuelo);
-    }
-
-    protected void IniciarRecuperacion()
-    {
-        switch (DataEsbirro.Level)
-        {
-            case "LevelOne": SwitchTo(RecoveryType.EasyOut); break;
-            case "LevelTwo": SwitchTo(RecoveryType.EasyIn); break;
-            case "LevelThree": SwitchTo(RecoveryType.EasyOutEasyIn); break;
-        }
-    }
-
-    protected void ActualizarRecuperacion()
-    {
-        if (!recuperando || vida.VidaActual <= 0f) return;
-
-        switch (tipoRecuperacion)
-        {
-            case RecoveryType.EasyIn:
-                if (CurarHasta(0.8f, 0f))
-                    recuperando = false;
-                break;
-
-            case RecoveryType.EasyOut:
-                if (etapa == 0 && CurarHasta(0.5f, recuperacionLenta))
-                    etapa = 1;
-                else if (etapa == 1 && CurarHasta(0.7f, recuperacionLenta))
-                    recuperando = false;
-                break;
-
-            case RecoveryType.EasyOutEasyIn:
-                if (etapa == 0 && CurarHasta(0.45f, recuperacionMedia))
-                {
-                    etapa = 1;
-                }
-                else if (etapa == 1)
-                {
-                    tiempoPausa += Time.fixedDeltaTime;
-                    if (tiempoPausa >= 1f)
-                        etapa = 2;
-                }
-                else if (etapa == 2 && CurarHasta(0.85f, recuperacionMedia))
-                {
-                    recuperando = false;
-                }
-                break;
-        }
-    }
-    private bool CurarHasta(float objetivo, float porSegundo)
-    {
-        float falta = objetivo * vida.VidaMaxima - vida.VidaActual;
-        if (falta <= 0f) return true;
-
-        float paso = porSegundo <= 0f
-            ? falta
-            : vida.VidaMaxima * porSegundo * Time.fixedDeltaTime * SpeedGearManager.VelocidadGlobal;
-
-        vida.Curar(paso < falta ? paso : falta);
-        return paso >= falta;
-    }
+    {return Physics2D.OverlapCircle(pies.position, radioPies, capaSuelo);  }
 
     protected bool SepararseDeOtros()
     {
@@ -301,14 +275,85 @@ public abstract class BaseEnemy : MonoBehaviour, IDamageable, ISlowdownable
 
     // SPEED GEAR
     public virtual void Slowdown()
-    {
-        SwitchTo(cooldownActual);
-    }
+    { SwitchTo(cooldownActual);    }
+
     protected virtual void OnDestroy()
     {
         if (vida == null) return;
         vida.OnUpdatePerLife -= ActualizarCooldown;
         vida.OnMuerte -= Death;
+    }
+
+    private bool EsDeCapa(GameObject obj, LayerMask capa)
+    {
+        return (capa.value & (1 << obj.layer)) != 0;
+        /* Cuando dos colliders se tocan, Unity calcula uno o
+        --  más puntos de contacto: los lugares exactos donde se tocan. col.GetContact(0) te da el primero de esos puntos.
+        --  normal : Es una flecha de largo 1 que sale perpendicular a la superficie, apuntando hacia afuera de la plataforma,
+        --  hacia el robot. Por ejemplo:
+        --  {el robot toca } el suelo, desde arriba    (0, 1), {normal} hacia arriba */
+
+    }
+
+    protected void IniciarRecuperacion()
+    {
+        recuperacion.Iniciar(DataEsbirro.Level);
+    }
+
+    private void OnCollisionEnter2D(Collision2D col)
+    {
+        if (EsDeCapa(col.gameObject, capaColgable))
+            Colgarse();
+    }
+
+    private void OnCollisionStay2D(Collision2D col)
+    {
+        if (colgado || col.contactCount == 0 || !EsDeCapa(col.gameObject, capaPared)) return;
+
+        transform.up = col.GetContact(0).normal;
+        enPared = true;
+        rb.gravityScale = 0f;
+    }
+
+    private void OnCollisionExit2D(Collision2D col)
+    {
+        if (!EsDeCapa(col.gameObject, capaPared)) return;
+
+        Vector2 pies = rb.position - (Vector2)transform.up * alturaCentro;
+        Vector2 atras = -(Vector2)transform.right * ladoActual;
+        RaycastHit2D cara = Physics2D.Raycast(pies, atras, alturaCentro * 2f, capaPared);
+
+        if (cara)
+        {
+            transform.up = cara.normal;
+            rb.position = cara.point + cara.normal * alturaCentro;
+            return;
+        }
+
+        Enderezarse();
+    }
+
+    private void Colgarse()
+    {
+        colgado = true;
+        enPared = false;
+        rb.linearVelocity = Vector2.zero;
+        rb.gravityScale = 0f;
+        rb.constraints = RigidbodyConstraints2D.FreezeAll;
+    }
+
+    protected void Soltarse()
+    {
+        colgado = false;
+        rb.constraints = RigidbodyConstraints2D.FreezeRotation;
+        Enderezarse();
+    }
+
+    private void Enderezarse()
+    {
+        enPared = false;
+        rb.gravityScale = gravedadOriginal;
+        transform.up = Vector2.up;
     }
 
 }

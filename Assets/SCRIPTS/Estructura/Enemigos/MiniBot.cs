@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -32,7 +33,6 @@ public class MiniBot : BaseEnemy
     {
         stats = new BaseStats(3);
         base.Awake();
-        puntoDisparo = GetComponentInChildren<Transform>();
     }
 
     private void FixedUpdate()
@@ -41,7 +41,7 @@ public class MiniBot : BaseEnemy
         if (movimiento != Vector2.zero)
             MiniBotIsMoving?.Invoke(movimiento);
 
-        ActualizarRecuperacion();
+        IniciarRecuperacion();
 
         if (jugador == null)
         {
@@ -51,7 +51,6 @@ public class MiniBot : BaseEnemy
 
         tiempoEnEstado += Time.fixedDeltaTime;
         float distancia = DistanciaAlJugador();
-
         // ------------- sWITCHcASES
 
         switch (estadoActual)
@@ -66,7 +65,8 @@ public class MiniBot : BaseEnemy
             case EnemyStates.Born:
                 if (distancia > Data.FollowDistance)
                 {
-                    SwitchTo(EnemyStates.Idle);
+                    SwitchTo(EnemyStates.CycleAround);
+                    Detener();
                     break;
                 }
 
@@ -105,7 +105,9 @@ public class MiniBot : BaseEnemy
                 break;
         }
     }
-
+    protected override void Start() { base.Start(); }
+    protected override void OnEnable() { base.OnEnable(); }
+    protected override void OnDisable() { base.OnDisable(); }
 
     protected override void AlEntrarEstado(EnemyStates estado)
     {
@@ -138,10 +140,6 @@ public class MiniBot : BaseEnemy
         }
     }
 
-    protected override void SwitchTo(RecoveryType current)
-    {
-        base.SwitchTo(current);
-    }
 
     // ------------- FUNCIONES
 
@@ -173,6 +171,8 @@ public class MiniBot : BaseEnemy
 
     private void IntentarSaltar()
     {
+        if (colgado || enPared) return;
+
         tiempoDesdeSalto += Time.fixedDeltaTime;
 
         if (!EstaEnSuelo()) return;

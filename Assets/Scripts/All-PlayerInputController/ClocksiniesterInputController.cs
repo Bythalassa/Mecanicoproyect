@@ -108,7 +108,6 @@ public class ClocksiniesterInputController : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-        puntoDisparo = GetComponentInChildren<Transform>();
     }
     private void FixedUpdate()
     {
@@ -201,6 +200,8 @@ public class ClocksiniesterInputController : MonoBehaviour
 
     private void Attack()
     {
+        Debug.Log($"puntoDisparo: {puntoDisparo.name} | pos: {puntoDisparo.transform.position} | jugador: {transform.position}", puntoDisparo);
+
         Collider2D[] Coll = Physics2D.OverlapCircleAll(puntoDisparo.transform.position, AttackRadius);
         
         GameObject bullet = Instantiate(balaMetalicaPrefab, puntoDisparo.transform.position, Quaternion.identity);

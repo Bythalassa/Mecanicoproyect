@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBaseSO
   IsBoos: 0
   vida: 20
-  FollowDistance: 12
+  FollowDistance: 20
   AttackDistance: 1.2
   BeforeRepositioningMaxTime: 0.5
   BeforeAttackMaxTime: 3

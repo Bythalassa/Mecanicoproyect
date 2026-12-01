@@ -56,7 +56,7 @@ Transform:
   m_GameObject: {fileID: 7053862401962853322}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.5, y: 2.19, z: 0}
+  m_LocalPosition: {x: -0.22, y: 3.6, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -73,6 +73,7 @@ GameObject:
   - component: {fileID: 2200218735711814477}
   - component: {fileID: 8354208959973903243}
   - component: {fileID: 362766170465759087}
+  - component: {fileID: 8324960601000063188}
   - component: {fileID: 308130535097453830}
   - component: {fileID: 1390413263065018607}
   - component: {fileID: 5374116543430476204}
@@ -92,7 +93,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8497616246363192713}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: 0.5172803, w: 0.85581607}
+  m_LocalRotation: {x: 0, y: 0, z: 0.51728034, w: 0.85581607}
   m_LocalPosition: {x: 0.09, y: 9.71, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -135,7 +136,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.015659094, y: 2.138135}
+  m_Offset: {x: -0.029996872, y: 1.5169505}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.49634132, y: 0.058236636}
@@ -145,7 +146,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 4.28, y: 4.84}
+  m_Size: {x: 2.4912891, y: 2.8550427}
   m_EdgeRadius: 0
 --- !u!212 &362766170465759087
 SpriteRenderer:
@@ -206,6 +207,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &8324960601000063188
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8497616246363192713}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6648a7bb6f28ea0499f4c46f2b92540d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniBotAnimatorController
+  controller: {fileID: 308130535097453830}
 --- !u!95 &308130535097453830
 Animator:
   serializedVersion: 7
@@ -254,7 +268,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 4
+  m_Constraints: 0
 --- !u!114 &5374116543430476204
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -292,10 +306,16 @@ MonoBehaviour:
   radioPies: 0.1
   capaSuelo:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
+  capaColgable:
+    serializedVersion: 2
+    m_Bits: 4096
+  capaPared:
+    serializedVersion: 2
+    m_Bits: 8192
   datos: {fileID: 11400000, guid: 34fc01a986142974bad66afc7d6079a7, type: 2}
   datosEsbirro: {fileID: 11400000, guid: fe5353c83d0c0354c84f978df8680772, type: 2}
   puntoDisparo: {fileID: 6393679758700092822}
-  jumpForce: 6
-  alturaParaSaltar: 1
+  jumpForce: 12
+  alturaParaSaltar: 3
   tiempoEntreSaltos: 0.5

@@ -24,18 +24,20 @@ public static class ReadMe_2_0 { }
 
    [Header("METRICS")]
    [Header("Clockborg Actions")]
-   -   Run    -----------------------------[ ]                                
    -   ShortJump---------------------------[ ]
    -   Punch Impulse ----------------------[ ]
    -   Rodar  -----------------------------[ ]
 
    [Header("Clocksiniester Actions")]
-   - Walk Upsidedown ----------------------[ ]
    - ShortJump (mayor fuerza de salto) ----[ ]
    - Punch Impulse-------------------------[ ]
    - Rodar  -------------------------------[ ]
    
    - Basic Shoot Distance------------------[ ]
+
+   [Header("Birdbot")]
+   - Alcance de Movimiento------------------[ ]
+   - Jump-----------------------------------[ ]
 
 
    [Header("ANIMATIONS")]  
