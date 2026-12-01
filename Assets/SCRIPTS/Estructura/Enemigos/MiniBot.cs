@@ -106,8 +106,6 @@ public class MiniBot : BaseEnemy
         }
     }
     protected override void Start() { base.Start(); }
-    protected override void OnEnable() { base.OnEnable(); }
-    protected override void OnDisable() { base.OnDisable(); }
 
     protected override void AlEntrarEstado(EnemyStates estado)
     {
