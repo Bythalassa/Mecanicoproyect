@@ -1,4 +1,4 @@
-
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -13,6 +13,9 @@ public class SpeedGearManager : MonoBehaviour
 
     public static float VelocidadGlobal { get; private set; } = 1f;
     public static bool EstaActivo { get; private set; }
+
+    // Evento que avisa cuando cambia el estado de Speed Gear
+    public static event Action<bool> OnSpeedGearCambiado;
 
     private void Update()
     {
@@ -34,6 +37,9 @@ public class SpeedGearManager : MonoBehaviour
 
         ActualizarObjetos();
 
+        // Avisamos que Speed Gear se activo
+        OnSpeedGearCambiado?.Invoke(true);
+
         Debug.Log("Speed Gear activado");
     }
 
@@ -45,6 +51,9 @@ public class SpeedGearManager : MonoBehaviour
         VelocidadGlobal = 1f;
 
         ActualizarObjetos();
+
+        // Avisamos que Speed Gear se desactivo
+        OnSpeedGearCambiado?.Invoke(false);
 
         Debug.Log("Speed Gear desactivado");
     }
@@ -83,4 +92,3 @@ public class SpeedGearManager : MonoBehaviour
         VelocidadGlobal = 1f;
     }
 }
-

@@ -1,13 +1,12 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using TMPro;
 
 public class DisparoBasico2D : MonoBehaviour
 {
     [Header("Referencias")]
     [SerializeField] private BalaMetalica2D balaPrefab;
     [SerializeField] private Transform puntoDisparo;
-    [SerializeField] private TMP_Text textoAMMO;
 
     [Header("Disparo")]
     [SerializeField] private float tiempoEntreDisparos = 0.3f;
@@ -19,11 +18,19 @@ public class DisparoBasico2D : MonoBehaviour
     private int municionActual;
     private float siguienteDisparo;
 
+    // Evento que avisa cuando cambia la municion
+    public static event Action<int, int> OnMunicionCambiada;
+
     private void Awake()
     {
         municionMaxima = Mathf.Max(1, municionMaxima);
-         municionActual = Mathf.Clamp(municionInicial, 0, municionMaxima);
-        ActualizarAMMO();
+        municionActual = Mathf.Clamp(municionInicial, 0, municionMaxima);
+    }
+
+    private void Start()
+    {
+        // Avisamos la municion inicial
+        OnMunicionCambiada?.Invoke(municionActual, municionMaxima);
     }
 
     private void Update()
@@ -59,7 +66,8 @@ public class DisparoBasico2D : MonoBehaviour
         municionActual--;
         siguienteDisparo = Time.time + tiempoEntreDisparos;
 
-        ActualizarAMMO();
+        // Avisamos que cambio la municion
+        OnMunicionCambiada?.Invoke(municionActual, municionMaxima);
     }
 
     public void RecogerMunicion(int cantidad)
@@ -71,15 +79,7 @@ public class DisparoBasico2D : MonoBehaviour
             municionMaxima
         );
 
-        ActualizarAMMO();
-    }
-
-    private void ActualizarAMMO()
-    {
-        if (textoAMMO != null)
-        {
-            textoAMMO.text =
-                "AMMO: " + municionActual + "/" + municionMaxima;
-        }
+        // Avisamos que cambio la municion
+        OnMunicionCambiada?.Invoke(municionActual, municionMaxima);
     }
 }
