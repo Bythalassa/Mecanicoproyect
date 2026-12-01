@@ -15,7 +15,8 @@ public class EnemyPatrol : MonoBehaviour
     }
 
     public void Iniciar()
-    {
+    { 
+
         origenX = rb.position.x;
         direccion = Random.value < 0.5f ? 1 : -1;
     }

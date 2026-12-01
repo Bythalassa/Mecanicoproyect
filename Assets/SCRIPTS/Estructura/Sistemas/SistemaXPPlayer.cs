@@ -26,11 +26,8 @@ public class SistemaXPPlayer : MonoBehaviour
         OnXPChanged?.Invoke(xpActual);
     }
 
-    private void SumarXP(BaseEnemy enemigo)
+    private void SumarXP()
     {
-        if (enemigo == null)
-            return;
-
         xpActual += xpPorEnemigo;
 
         OnXPChanged?.Invoke(xpActual);

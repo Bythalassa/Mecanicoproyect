@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "EsbirroSO", menuName = "Scriptable Objects/EsbirroSO")]
@@ -17,7 +18,7 @@ public class EsbirroSO : ScriptableObject
 
     [Header("Recuperación")]
     [Tooltip("Escribe LevelOne, LevelTwo o LevelThree")]
-    public string Level = "LevelOne";
+    public RecoveryCases Level;
 
 }
 

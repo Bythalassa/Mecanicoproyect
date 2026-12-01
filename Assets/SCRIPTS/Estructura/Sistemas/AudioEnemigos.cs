@@ -5,6 +5,7 @@ public class AudioEnemigos : MonoBehaviour
     [Header("Sonidos de muerte")]
     [SerializeField] private AudioClip sonidoMiniBot;
     [SerializeField] private AudioClip sonidoToxicBot;
+    [SerializeField] private BaseEnemy enemigo;
 
     private AudioSource reproductorAudio;
 
@@ -23,7 +24,7 @@ public class AudioEnemigos : MonoBehaviour
         BaseEnemy.OnEnemyKilled -= ReproducirSonidoMuerte;
     }
 
-    private void ReproducirSonidoMuerte(BaseEnemy enemigo)
+    private void ReproducirSonidoMuerte()
     {
         if (reproductorAudio == null || enemigo == null)
             return;
@@ -35,6 +36,7 @@ public class AudioEnemigos : MonoBehaviour
                 reproductorAudio.PlayOneShot(sonidoMiniBot);
             }
         }
+        /*
         else if (enemigo is ToxicBot)
         {
             if (sonidoToxicBot != null)
@@ -42,5 +44,6 @@ public class AudioEnemigos : MonoBehaviour
                 reproductorAudio.PlayOneShot(sonidoToxicBot);
             }
         }
+        */
     }
 }

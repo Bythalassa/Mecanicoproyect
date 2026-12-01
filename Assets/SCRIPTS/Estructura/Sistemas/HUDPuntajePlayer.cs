@@ -9,7 +9,7 @@ public class HUDPuntajePlayer : MonoBehaviour
     [Header("Puntaje")]
     [SerializeField] private int puntosPorEnemigo = 100;
 
-    private int puntajeActual;
+    //private int puntajeActual;
 
     private void OnEnable()
     {
@@ -22,20 +22,23 @@ public class HUDPuntajePlayer : MonoBehaviour
         BaseEnemy.OnEnemyKilled -= SumarPuntaje;
     }
 
-    private void SumarPuntaje(BaseEnemy enemigo)
+    private void SumarPuntaje()
     {
-        puntajeActual += puntosPorEnemigo;
+
+        GameStatePlayerData.Instance.AñadirPuntaje(puntosPorEnemigo);
+
+        //puntajeActual += puntosPorEnemigo;
 
         ActualizarTexto();
 
-        Debug.Log("Puntaje actual: " + puntajeActual);
+        Debug.Log("Puntaje actual: " + GameStatePlayerData.Instance.PuntajeActual);
     }
 
     private void ActualizarTexto()
     {
         if (textoPuntaje != null)
         {
-            textoPuntaje.text = "SCORE: " + puntajeActual;
+            textoPuntaje.text = "SCORE: " + GameStatePlayerData.Instance.PuntajeActual;
         }
     }
 }

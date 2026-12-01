@@ -22,13 +22,14 @@ public class EnemyTarget : MonoBehaviour
         InputManagerController.OnCharacterChanged -= AlCambiarPersonaje;
     }
 
-    private void AlCambiarPersonaje(CharacterType tipo)
+    public void AlCambiarPersonaje(CharacterType tipo)
     {
         Buscar();
     }
 
     public void Buscar()
     {
+
         GameObject obj = GameObject.FindWithTag("Player");
 
         if (obj == null)

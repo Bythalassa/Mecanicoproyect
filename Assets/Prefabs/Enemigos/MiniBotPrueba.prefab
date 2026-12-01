@@ -78,6 +78,13 @@ GameObject:
   - component: {fileID: 1390413263065018607}
   - component: {fileID: 5374116543430476204}
   - component: {fileID: 3339331749263692197}
+  - component: {fileID: 8846035776771518766}
+  - component: {fileID: 6949999839757351831}
+  - component: {fileID: 8121764951523316815}
+  - component: {fileID: 6484570459744474477}
+  - component: {fileID: 673255387045149030}
+  - component: {fileID: 873229109769063100}
+  - component: {fileID: 7736351860099233511}
   m_Layer: 11
   m_Name: MiniBotPrueba
   m_TagString: Untagged
@@ -293,15 +300,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d215f90e146bdd8478165f233d608577, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MiniBot
-  jugador: {fileID: 0}
-  capaEnemigos:
+  pies: {fileID: 6420488509378141904}
+  radioPies: 0.1
+  capaSuelo:
     serializedVersion: 2
-    m_Bits: 2048
-  cooldownFast: 0.5
-  cooldownMedium: 1.03
-  cooldownSlow: 2
-  recuperacionLenta: 0.05
-  recuperacionMedia: 0.15
+    m_Bits: 64
+  datos: {fileID: 11400000, guid: 34fc01a986142974bad66afc7d6079a7, type: 2}
+  datosEsbirro: {fileID: 11400000, guid: fe5353c83d0c0354c84f978df8680772, type: 2}
+  puntoDisparo: {fileID: 6393679758700092822}
+  jumpForce: 12
+  alturaParaSaltar: 3
+  tiempoEntreSaltos: 0.5
+--- !u!114 &8846035776771518766
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8497616246363192713}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e60c7035c882a53488e700dfe89a865d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemySurface
   pies: {fileID: 6420488509378141904}
   radioPies: 0.1
   capaSuelo:
@@ -313,9 +334,85 @@ MonoBehaviour:
   capaPared:
     serializedVersion: 2
     m_Bits: 8192
-  datos: {fileID: 11400000, guid: 34fc01a986142974bad66afc7d6079a7, type: 2}
-  datosEsbirro: {fileID: 11400000, guid: fe5353c83d0c0354c84f978df8680772, type: 2}
-  puntoDisparo: {fileID: 6393679758700092822}
-  jumpForce: 12
-  alturaParaSaltar: 3
-  tiempoEntreSaltos: 0.5
+  alturaCentro: 0.5
+--- !u!114 &6949999839757351831
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8497616246363192713}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10b98bbd5cec8e1479dcfddd4ceeec05, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyMotor
+  fuerzaPegado: 2
+--- !u!114 &8121764951523316815
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8497616246363192713}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cac9223fecf8e8648b98f4bf39fe99ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyTarget
+--- !u!114 &6484570459744474477
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8497616246363192713}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f4bd16d83608cf4592b30eee5aba06e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyRecovery
+  recuperacionLenta: 0.05
+  recuperacionMedia: 0.15
+--- !u!114 &673255387045149030
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8497616246363192713}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e9974d372d71b540bb55830edee0340, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAttackTimer
+  cooldownFast: 0.5
+  cooldownMedium: 1
+  cooldownSlow: 2
+--- !u!114 &873229109769063100
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8497616246363192713}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e45b2912b15a634889606b158e0e307, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyPatrol
+--- !u!114 &7736351860099233511
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8497616246363192713}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81b3d0ff668d97945b2bd0e390ff7cf4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemySeparation
+  capaEnemigos:
+    serializedVersion: 2
+    m_Bits: 2048

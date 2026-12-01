@@ -1,5 +1,16 @@
-using System.Collections;
+using System;
 using UnityEngine;
+
+[RequireComponent(typeof(Rigidbody2D))]
+[RequireComponent(typeof(EnemyLife))]
+[RequireComponent(typeof(EnemyTarget))]
+[RequireComponent(typeof(EnemyRecovery))]
+[RequireComponent(typeof(EnemyAttackTimer))]
+[RequireComponent(typeof(EnemySurface))]
+[RequireComponent(typeof(EnemyMotor))]
+[RequireComponent(typeof(EnemyPatrol))]
+[RequireComponent(typeof(EnemySeparation))]
+
 public abstract class BaseEnemy : MonoBehaviour, IDamageable, ISlowdownable
 {
     #region VARS
@@ -36,6 +47,7 @@ public abstract class BaseEnemy : MonoBehaviour, IDamageable, ISlowdownable
     [SerializeField] private LayerMask capaSuelo;
 
     public static event System.Action<bool> IsMoving;
+    public static event Action OnEnemyKilled;
 
     #endregion VARS
 
@@ -57,8 +69,9 @@ public abstract class BaseEnemy : MonoBehaviour, IDamageable, ISlowdownable
 
     protected virtual void Start()
     {
-        BuscarJugador();
-        SwitchTo(EnemyStates.Idle);
+       
+       // BuscarJugador();
+       SwitchTo(EnemyStates.Idle);
     }
 
     // Estado del Enemigo 
@@ -77,6 +90,7 @@ public abstract class BaseEnemy : MonoBehaviour, IDamageable, ISlowdownable
     protected virtual void Death()
     {
         SwitchTo(EnemyStates.OnDeath);
+        OnEnemyKilled?.Invoke();
     }
 
     protected void IntentarAtacar()
@@ -95,7 +109,11 @@ public abstract class BaseEnemy : MonoBehaviour, IDamageable, ISlowdownable
     }
 
 
-    protected void BuscarJugador() => objetivo.Buscar();
+    protected void BuscarJugador(CharacterType characterType)
+    {
+        objetivo.AlCambiarPersonaje(characterType);
+    }
+
     protected float DistanciaAlJugador() => objetivo.Distancia();
     protected void PerseguirJugador() => motor.PerseguirA(jugador.position, VelocidadBase);
     protected void Mover(Vector2 direccion) => motor.Mover(direccion.x, VelocidadBase);
@@ -106,7 +124,13 @@ public abstract class BaseEnemy : MonoBehaviour, IDamageable, ISlowdownable
     protected void Patrullar() => patrulla.Patrullar(DataEsbirro.DistancetoMovearound, VelocidadBase);
     protected bool EstaEnSuelo() => superficie.EstaEnSuelo();
     protected void Soltarse() => superficie.Soltarse();
-    protected void IniciarRecuperacion() => recuperacion.Iniciar(DataEsbirro.Level);
+
+
+
+
+    protected void IniciarRecuperacion() =>
+        recuperacion.Iniciar(DataEsbirro.Level)
+        ;
 
     protected bool SepararseDeOtros() =>
         separacion.Separarse(DataEsbirro.SeparationRadius, DataEsbirro.SeparationStrength, VelocidadBase, jugador.position.x);

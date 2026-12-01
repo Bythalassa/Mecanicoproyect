@@ -3,13 +3,6 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public enum CharacterType 
-{ 
-    Clockborg, 
-    Clocksiniester, 
-    Birdbot 
-}
-
 public static class InputManagerController
 {
     

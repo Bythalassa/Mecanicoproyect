@@ -35,7 +35,7 @@ public class PruebaInterfazMuro : MonoBehaviour
 
             if (muro != null)
             {
-                muro.Attack2();
+                muro.AttackWall();
 
                 Debug.Log(
                     "Attack2 ejecutado mediante IBreakWall"

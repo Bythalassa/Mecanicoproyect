@@ -36,7 +36,6 @@ public class ManagerInputController : MonoBehaviour
                 BirdAppears?.Invoke();
             }
         }
-
     }
 
     private void OnEnable()

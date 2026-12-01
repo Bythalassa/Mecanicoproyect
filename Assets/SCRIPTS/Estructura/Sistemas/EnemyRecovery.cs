@@ -3,12 +3,14 @@ using UnityEngine;
 [RequireComponent(typeof(EnemyLife))]
 public class EnemyRecovery : MonoBehaviour
 {
+
     [SerializeField] private float recuperacionLenta = 0.05f;
     [SerializeField] private float recuperacionMedia = 0.15f;
 
     private EnemyLife vida;
     private bool recuperando;
     private RecoveryType tipo;
+    private RecoveryCases RecoveryCases;
     private int etapa;
     private float tiempoPausa;
 
@@ -17,13 +19,14 @@ public class EnemyRecovery : MonoBehaviour
         vida = GetComponent<EnemyLife>();
     }
 
-    public void Iniciar(string level)
+   // Debug.StartupLog()
+    public void Iniciar(RecoveryCases currentRecCase)
     {
-        switch (level)
-        {
-            case "LevelOne": Empezar(RecoveryType.EasyOut); break;
-            case "LevelTwo": Empezar(RecoveryType.EasyIn); break;
-            case "LevelThree": Empezar(RecoveryType.EasyOutEasyIn); break;
+        switch (currentRecCase)
+        {        
+            case RecoveryCases.LevelUno: Empezar(RecoveryType.EasyOut);break;
+            case RecoveryCases.LevelDos : Empezar(RecoveryType.EasyIn); break;
+            case RecoveryCases.LevelTres: Empezar(RecoveryType.EasyOutEasyIn); break;     
         }
     }
 
