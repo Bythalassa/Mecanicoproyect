@@ -1,5 +1,7 @@
+
 using System;
 using UnityEngine;
+using MoreMountains.Feedbacks;
 
 public class VidaPlayerPrueba2D : MonoBehaviour, IDamageable
 {
@@ -8,6 +10,8 @@ public class VidaPlayerPrueba2D : MonoBehaviour, IDamageable
     [SerializeField] private float danioPorImpacto = 10f;
 
     private float vidaActual;
+    private SistemaCheckpoint sistemaCheckpoint;
+    private MMF_Player mmfPlayer;
 
     // Evento que avisa cuando cambia la vida
     public static event Action<float> OnVidaCambiada;
@@ -15,6 +19,8 @@ public class VidaPlayerPrueba2D : MonoBehaviour, IDamageable
     private void Awake()
     {
         vidaActual = vidaMaxima;
+        sistemaCheckpoint = GetComponent<SistemaCheckpoint>();
+        mmfPlayer = GetComponent<MMF_Player>();
     }
 
     private void Start()
@@ -25,8 +31,21 @@ public class VidaPlayerPrueba2D : MonoBehaviour, IDamageable
     // Funcion de la interfaz IDamageable
     public void TakeDamage()
     {
+        Debug.Log("TakeDamage se ejecuto");
+
         if (vidaActual <= 0f)
             return;
+
+        // Reproducimos los efectos de recibir daño
+        if (mmfPlayer != null)
+        {
+            Debug.Log("MMF_Player encontrado. Reproduciendo feedback...");
+            mmfPlayer.PlayFeedbacks();
+        }
+        else
+        {
+            Debug.LogError("No se encontro MMF_Player en el Player");
+        }
 
         vidaActual -= danioPorImpacto;
         vidaActual = Mathf.Max(0f, vidaActual);
@@ -36,15 +55,23 @@ public class VidaPlayerPrueba2D : MonoBehaviour, IDamageable
             vidaActual
         );
 
-        // Avisamos a los sistemas que escuchan el evento
+        // Avisamos cuando cambia la vida
         OnVidaCambiada?.Invoke(ObtenerPorcentajeVida());
 
         if (vidaActual <= 0f)
         {
             Debug.Log("Player derrotado");
 
-            // No destruimos al Player porque
-            // estamos realizando una prueba.
+            if (sistemaCheckpoint != null)
+            {
+                sistemaCheckpoint.Reaparecer();
+
+                vidaActual = vidaMaxima;
+
+                OnVidaCambiada?.Invoke(ObtenerPorcentajeVida());
+
+                Debug.Log("Player reaparecio con vida completa");
+            }
         }
     }
 
