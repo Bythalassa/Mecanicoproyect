@@ -1,0 +1,329 @@
+fileFormatVersion: 2
+guid: ec2f4c8b3092a264e97e12693f8d956c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4071711382978302130
+    second: Sprite_bullet_Minibot_0
+  - first:
+      213: 1158639968459874788
+    second: Sprite_bullet_Minibot_1
+  - first:
+      213: 3437150902952518671
+    second: Sprite_bullet_Minibot_2
+  - first:
+      213: 3437498722189589775
+    second: Sprite_bullet_Minibot_3
+  - first:
+      213: 7489696666892216082
+    second: Sprite_bullet_Minibot_4
+  - first:
+      213: -1023507484749050898
+    second: Sprite_bullet_Minibot_5
+  - first:
+      213: 5825985675574923011
+    second: Sprite_bullet_Minibot_6
+  - first:
+      213: -1512656650707193754
+    second: Sprite_bullet_Minibot_7
+  - first:
+      213: 3310727310904332349
+    second: Sprite_bullet_Minibot_8
+  - first:
+      213: 163516687299024888
+    second: Sprite_bullet_Minibot_9
+  - first:
+      213: -2076196934467302638
+    second: Sprite_bullet_Minibot_10
+  - first:
+      213: -249643613896771846
+    second: Sprite_bullet_Minibot_11
+  - first:
+      213: 7214161406934938875
+    second: Sprite_bullet_Minibot_12
+  - first:
+      213: -3754481136835568029
+    second: Sprite_bullet_Minibot_13
+  - first:
+      213: -7876713512701811026
+    second: Sprite_bullet_Minibot_14
+  - first:
+      213: 1773653716270565127
+    second: Sprite_bullet_Minibot_15
+  - first:
+      213: -8980745745142844211
+    second: Sprite_bullet_Minibot_16
+  - first:
+      213: 1063644074571471289
+    second: Sprite_bullet_Minibot_17
+  - first:
+      213: -7846369786255775651
+    second: Sprite_bullet_Minibot_18
+  - first:
+      213: 9135717842975986357
+    second: Sprite_bullet_Minibot_19
+  - first:
+      213: 8317112214326964451
+    second: Sprite_bullet_Minibot_20
+  - first:
+      213: -1461198240510667378
+    second: Sprite_bullet_Minibot_21
+  - first:
+      213: 6375831586028742111
+    second: Sprite_bullet_Minibot_22
+  - first:
+      213: -2750520514563546009
+    second: Sprite_bullet_Minibot_23
+  - first:
+      213: -8925905420400008977
+    second: Sprite_bullet_Minibot_24
+  - first:
+      213: 9201072321386500718
+    second: Sprite_bullet_Minibot_25
+  - first:
+      213: -4369756736927585132
+    second: Sprite_bullet_Minibot_26
+  - first:
+      213: 5376065140532485414
+    second: Sprite_bullet_Minibot_27
+  - first:
+      213: 2394165881485804627
+    second: Sprite_bullet_Minibot_28
+  - first:
+      213: -8871513245535968693
+    second: Sprite_bullet_Minibot_29
+  - first:
+      213: -7303396393419178777
+    second: Sprite_bullet_Minibot_30
+  - first:
+      213: -2411677881113809218
+    second: Sprite_bullet_Minibot_31
+  - first:
+      213: -8327609536665501396
+    second: Sprite_bullet_Minibot_32
+  - first:
+      213: 70035160314788898
+    second: Sprite_bullet_Minibot_33
+  - first:
+      213: 8969925102054501013
+    second: Sprite_bullet_Minibot_34
+  - first:
+      213: -6676477157591981827
+    second: Sprite_bullet_Minibot_35
+  - first:
+      213: -3488840120648386922
+    second: Sprite_bullet_Minibot_36
+  - first:
+      213: -4342781815161302334
+    second: Sprite_bullet_Minibot_37
+  - first:
+      213: 7235466357644419604
+    second: Sprite_bullet_Minibot_38
+  - first:
+      213: 4018698920036534655
+    second: Sprite_bullet_Minibot_39
+  - first:
+      213: 7009600624639262744
+    second: Sprite_bullet_Minibot_40
+  - first:
+      213: -2340805739862426821
+    second: Sprite_bullet_Minibot_41
+  - first:
+      213: -9054207398982719847
+    second: Sprite_bullet_Minibot_42
+  - first:
+      213: 6636673671669360972
+    second: Sprite_bullet_Minibot_43
+  - first:
+      213: 8546896641310548046
+    second: Sprite_bullet_Minibot_44
+  - first:
+      213: -8798691083448485905
+    second: Sprite_bullet_Minibot_45
+  - first:
+      213: -4358771593337031615
+    second: Sprite_bullet_Minibot_46
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Sprite_bullet_Minibot_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 724
+        height: 724
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4fe9ade1106e77c0800000000000000
+      internalID: -4071711382978302130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sprite_bullet_Minibot_1
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 0
+        width: 724
+        height: 724
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e1ee9e99e0541010800000000000000
+      internalID: 1158639968459874788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sprite_bullet_Minibot_2
+      rect:
+        serializedVersion: 2
+        x: 1448
+        y: 0
+        width: 724
+        height: 724
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f04e5e1198633bf20800000000000000
+      internalID: 3437150902952518671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5063a843cfbc1a44d8fab20d5144e772
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":3.0,"y":1.0},"gridSpriteSize":{"x":724.0,"y":724.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Sprite_bullet_Minibot_0: -4071711382978302130
+      Sprite_bullet_Minibot_1: 1158639968459874788
+      Sprite_bullet_Minibot_2: 3437150902952518671
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

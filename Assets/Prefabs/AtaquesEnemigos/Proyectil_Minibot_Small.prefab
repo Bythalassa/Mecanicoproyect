@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 1299948985937649491}
   - component: {fileID: 6888196930954327813}
   m_Layer: 0
-  m_Name: Proyectil_Minibot_Dos
+  m_Name: Proyectil_Minibot_Small
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -84,8 +84,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 0, g: 1, b: 0.059299707, a: 1}
+  m_Sprite: {fileID: -4071711382978302130, guid: ec2f4c8b3092a264e97e12693f8d956c, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
