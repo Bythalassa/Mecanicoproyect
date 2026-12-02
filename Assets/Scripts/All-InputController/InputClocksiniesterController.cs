@@ -67,7 +67,7 @@ public class InputClocksiniesterController
 
     private static void OnPunchImpulseCanceled(InputAction.CallbackContext context)
     {
-        OnPunchImpulseFinish.Invoke();
+        OnPunchImpulseFinish?.Invoke();
     }
 
     private static void OnSpinPerformed(InputAction.CallbackContext context)
