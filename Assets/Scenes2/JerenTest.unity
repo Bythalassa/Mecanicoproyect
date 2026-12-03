@@ -24021,6 +24021,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AudioEnemigos
   sonidoMiniBot: {fileID: 8300000, guid: aa51eb563860f044696b71efd3d0800c, type: 3}
   sonidoToxicBot: {fileID: 8300000, guid: ad1362b277adae94ca53a3fc41fc014c, type: 3}
+  sonidoLaser: {fileID: 8300000, guid: 5f2b473725211e449bb1df66413f124c, type: 3}
+  sonidoElectrico: {fileID: 8300000, guid: e0ccfd7f5ff790b40be0ed14b6cb88e6, type: 3}
 --- !u!82 &1550643546
 AudioSource:
   m_ObjectHideFlags: 0

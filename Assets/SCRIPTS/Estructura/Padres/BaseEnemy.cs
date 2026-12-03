@@ -1,3 +1,4 @@
+
 using System;
 using UnityEngine;
 
@@ -5,6 +6,9 @@ public abstract class BaseEnemy : MonoBehaviour, IDamageable, ISlowdownable
 {
     // Evento que avisa cuando un enemigo muere
     public static event Action<BaseEnemy> OnEnemyKilled;
+
+    // Evento que avisa cuando un enemigo ataca
+    public static event Action<BaseEnemy> OnEnemyAttacked;
 
     [Header("Vida del enemigo")]
     [SerializeField] private float vidaMaxima = 100f;
@@ -168,6 +172,9 @@ public abstract class BaseEnemy : MonoBehaviour, IDamageable, ISlowdownable
         proyectil.Inicializar(direccion.normalized);
 
         Destroy(proyectil.gameObject, 5f);
+
+        // Avisamos que el enemigo acaba de atacar
+        OnEnemyAttacked?.Invoke(this);
 
         Debug.Log(name + " disparo su ataque");
     }
