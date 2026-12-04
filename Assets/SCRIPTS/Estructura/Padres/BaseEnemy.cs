@@ -2,208 +2,144 @@
 using System;
 using UnityEngine;
 
+[RequireComponent(typeof(Rigidbody2D))]
+[RequireComponent(typeof(EnemyLife))]
+[RequireComponent(typeof(EnemyTarget))]
+[RequireComponent(typeof(EnemyRecovery))]
+[RequireComponent(typeof(EnemyAttackTimer))]
+[RequireComponent(typeof(EnemySurface))]
+[RequireComponent(typeof(EnemyMotor))]
+[RequireComponent(typeof(EnemyPatrol))]
+[RequireComponent(typeof(EnemySeparation))]
+
 public abstract class BaseEnemy : MonoBehaviour, IDamageable, ISlowdownable
 {
-    // Evento que avisa cuando un enemigo muere
-    public static event Action<BaseEnemy> OnEnemyKilled;
+    #region VARS
+
+    protected abstract EnemyBaseSO Data { get; }
+    protected abstract EsbirroSO DataEsbirro { get; }
+    protected abstract float VelocidadBase { get; }
+
+    protected Rigidbody2D rb;
+    protected EnemyLife vida;
+
+    protected abstract void Atacar();
 
     // Evento que avisa cuando un enemigo ataca
     public static event Action<BaseEnemy> OnEnemyAttacked;
 
-    [Header("Vida del enemigo")]
-    [SerializeField] private float vidaMaxima = 100f;
-    [SerializeField] private float danioRecibido = 10f;
-
-    [Header("Cooldown de ataques")]
-    [SerializeField] private float cooldownFast = 0.5f;
-    [SerializeField] private float cooldownMedium = 1f;
-    [SerializeField] private float cooldownSlow = 2f;
-
-    [Header("Movimiento del enemigo")]
-    [SerializeField] protected Transform jugador;
-    [SerializeField] protected float velocidadMovimiento = 3f;
-    [SerializeField] protected float distanciaAtaque = 1.2f;
-
-    [Header("Referencias del ataque")]
-    [SerializeField] protected ProyectilEnemigoSpeedGear2D prefabAtaque;
-    [SerializeField] protected Transform puntoDisparo;
-
     protected float vidaActual;
-    protected float tiempoEntreAtaquesActual;
-    protected CooldownType cooldownActual;
+    protected EnemyStates estadoActual = EnemyStates.Idle;
+    protected float tiempoEnEstado;
 
-    private Rigidbody2D rb;
-    private float cooldownBaseActual;
-    private float tiempoAcumuladoAtaque;
+    protected Transform jugador => objetivo.Jugador;
+    protected bool colgado => superficie.Colgado;
+    protected bool enPared => superficie.EnPared;
+
+    [Header("Fetched Functions")]
+    protected EnemyTarget objetivo;
+    protected EnemyAttackTimer temporizadorAtaque;
+    protected EnemySurface superficie;
+    protected EnemyMotor motor;
+    protected EnemyPatrol patrulla;
+    protected EnemySeparation separacion;
+
+    [Header("Recuperación (porcentaje por segundo)")]
+    protected EnemyRecovery recuperacion;
+
+    [Header("Suelo")]
+    [SerializeField] private Transform pies;
+    [SerializeField] private float radioPies = 0.1f;
+    [SerializeField] private LayerMask capaSuelo;
+
+    public static event System.Action<bool> IsMoving;
+
+    // Evento que avisa qué enemigo murió
+    public static event Action<BaseEnemy> OnEnemyKilled;
+
+    #endregion VARS
 
     protected virtual void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        vida = GetComponent<EnemyLife>();
+        recuperacion = GetComponent<EnemyRecovery>();
+        objetivo = GetComponent<EnemyTarget>();
+        temporizadorAtaque = GetComponent<EnemyAttackTimer>();
+        superficie = GetComponent<EnemySurface>();
+        motor = GetComponent<EnemyMotor>();
+        patrulla = GetComponent<EnemyPatrol>();
+        separacion = GetComponent<EnemySeparation>();
 
-        vidaMaxima = Mathf.Max(1f, vidaMaxima);
-        vidaActual = vidaMaxima;
-
-        ActualizarCooldown();
+        vida.OnMuerte += Death;
+        vida.Inicializar(Data.vida);
     }
 
-    // RECIBIR DAÑO
-    public virtual void TakeDamage()
+    protected virtual void Start()
     {
-        RecibirDanio(danioRecibido);
+        // BuscarJugador();
+        SwitchTo(EnemyStates.Idle);
     }
 
-    public virtual void RecibirDanio(float cantidad)
+    // Estado del Enemigo
+    protected virtual void AlEntrarEstado(EnemyStates estado) { }
+
+    protected void SwitchTo(EnemyStates nuevo_estado)
     {
-        if (vidaActual <= 0f || cantidad <= 0f)
-            return;
+        if (estadoActual == EnemyStates.OnDeath) return;
 
-        vidaActual = Mathf.Max(0f, vidaActual - cantidad);
-
-        Debug.Log(name + " Vida restante: " + vidaActual);
-
-        ActualizarCooldown();
-
-        if (vidaActual <= 0f)
-        {
-            // Avisamos que el enemigo ha muerto
-            OnEnemyKilled?.Invoke(this);
-
-            SwitchTo(EnemyStates.OnDeath);
-        }
+        estadoActual = nuevo_estado;
+        tiempoEnEstado = 0f;
+        AlEntrarEstado(nuevo_estado);
     }
 
-    // COOLDOWN SEGUN PORCENTAJE DE VIDA
-    private void ActualizarCooldown()
+    // -------------------funciones--------------------------------
+
+    protected virtual void Death()
     {
-        float porcentaje = vidaActual / vidaMaxima;
-
-        if (porcentaje >= 0.75f)
-            cooldownActual = CooldownType.Fast;
-        else if (porcentaje >= 0.25f)
-            cooldownActual = CooldownType.Medium;
-        else
-            cooldownActual = CooldownType.Slow;
-
-        SwitchTo(cooldownActual);
+        SwitchTo(EnemyStates.OnDeath);
+        OnEnemyKilled?.Invoke(this);
     }
 
-    protected virtual void SwitchTo(CooldownType current)
-    {
-        switch (current)
-        {
-            case CooldownType.Fast:
-                cooldownBaseActual = cooldownFast;
-                break;
-
-            case CooldownType.Medium:
-                cooldownBaseActual = cooldownMedium;
-                break;
-
-            case CooldownType.Slow:
-                cooldownBaseActual = cooldownSlow;
-                break;
-        }
-
-        cooldownBaseActual = Mathf.Max(0.05f, cooldownBaseActual);
-
-        float factor = Mathf.Max(
-            0.01f,
-            SpeedGearManager.VelocidadGlobal
-        );
-
-        tiempoEntreAtaquesActual = cooldownBaseActual / factor;
-    }
-
-    // PERSECUCION COMPARTIDA
-    protected void PerseguirJugador()
-    {
-        if (jugador == null || rb == null)
-            return;
-
-        Vector2 direccion =
-            (Vector2)jugador.position - rb.position;
-
-        if (direccion.magnitude <= distanciaAtaque)
-            return;
-
-        float velocidadActual =
-            velocidadMovimiento *
-            SpeedGearManager.VelocidadGlobal;
-
-        rb.MovePosition(
-            rb.position +
-            direccion.normalized *
-            velocidadActual *
-            Time.fixedDeltaTime
-        );
-    }
-
-    // DISPARO COMPARTIDO
     protected void IntentarAtacar()
     {
-        if (jugador == null ||
-            prefabAtaque == null ||
-            puntoDisparo == null)
-            return;
+        if (jugador != null && temporizadorAtaque.ListoParaAtacar())
+        {
+            Atacar();
 
-        tiempoAcumuladoAtaque +=
-            Time.fixedDeltaTime *
-            SpeedGearManager.VelocidadGlobal;
-
-        if (tiempoAcumuladoAtaque < cooldownBaseActual)
-            return;
-
-        tiempoAcumuladoAtaque = 0f;
-
-        ProyectilEnemigoSpeedGear2D proyectil =
-            Instantiate(
-                prefabAtaque,
-                puntoDisparo.position,
-                Quaternion.identity
-            );
-
-        Vector2 direccion =
-            (Vector2)jugador.position -
-            (Vector2)puntoDisparo.position;
-
-        if (direccion.sqrMagnitude < 0.001f)
-            direccion = Vector2.left;
-
-        proyectil.Inicializar(direccion.normalized);
-
-        Destroy(proyectil.gameObject, 5f);
-
-        // Avisamos que el enemigo acaba de atacar
-        OnEnemyAttacked?.Invoke(this);
-
-        Debug.Log(name + " disparo su ataque");
+            // Avisamos que el enemigo acaba de atacar
+            OnEnemyAttacked?.Invoke(this);
+        }
     }
 
     // SPEED GEAR
-    public virtual void Slowdown()
+    public virtual void Slowdown() { }
+
+    protected virtual void OnDestroy()
     {
-        SwitchTo(cooldownActual);
+        if (vida != null)
+            vida.OnMuerte -= Death;
     }
 
-    // ESTADOS DE CADA ENEMIGO
-    protected abstract void SwitchTo(EnemyStates current);
-
-    // RECUPERACION PENDIENTE
-    protected virtual void SwitchTo(RecoveryType current)
+    protected void BuscarJugador(CharacterType characterType)
     {
-        switch (current)
-        {
-            case RecoveryType.EasyIn:
-                break;
-
-            case RecoveryType.EasyOut:
-                break;
-
-            case RecoveryType.EasyOutEasyIn:
-                break;
-
-            case RecoveryType.EasyInEasyOut:
-                break;
-        }
+        objetivo.AlCambiarPersonaje(characterType);
     }
+
+    protected float DistanciaAlJugador() => objetivo.Distancia();
+    protected void PerseguirJugador() => motor.PerseguirA(jugador.position, VelocidadBase);
+    protected void Mover(Vector2 direccion) => motor.Mover(direccion.x, VelocidadBase);
+    protected void Detener() => motor.Detener();
+    protected void Girar(float direccionX) => motor.Girar(direccionX);
+    protected Vector2 ComprobarMovimiento() => motor.ComprobarMovimiento();
+    protected void IniciarPatrulla() => patrulla.Iniciar();
+    protected void Patrullar() => patrulla.Patrullar(DataEsbirro.DistancetoMovearound, VelocidadBase);
+    protected bool EstaEnSuelo() => superficie.EstaEnSuelo();
+    protected void Soltarse() => superficie.Soltarse();
+
+    protected void IniciarRecuperacion() =>
+        recuperacion.Iniciar(DataEsbirro.Level);
+
+    protected bool SepararseDeOtros() =>
+        separacion.Separarse(DataEsbirro.SeparationRadius, DataEsbirro.SeparationStrength, VelocidadBase, jugador.position.x);
 }

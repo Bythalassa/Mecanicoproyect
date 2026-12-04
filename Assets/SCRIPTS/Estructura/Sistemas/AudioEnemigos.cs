@@ -39,16 +39,12 @@ public class AudioEnemigos : MonoBehaviour
         if (enemigo is MiniBot)
         {
             if (sonidoMiniBot != null)
-            {
                 reproductorAudio.PlayOneShot(sonidoMiniBot);
-            }
         }
         else if (enemigo is ToxicBot)
         {
             if (sonidoToxicBot != null)
-            {
                 reproductorAudio.PlayOneShot(sonidoToxicBot);
-            }
         }
     }
 
@@ -61,16 +57,12 @@ public class AudioEnemigos : MonoBehaviour
         if (enemigo is ToxicBot)
         {
             if (sonidoLaser != null)
-            {
                 reproductorAudio.PlayOneShot(sonidoLaser);
-            }
         }
         else if (enemigo is MiniBot)
         {
             if (sonidoElectrico != null)
-            {
                 reproductorAudio.PlayOneShot(sonidoElectrico);
-            }
         }
     }
 }

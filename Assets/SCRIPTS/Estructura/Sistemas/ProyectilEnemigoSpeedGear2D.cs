@@ -1,12 +1,11 @@
-
-
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class ProyectilEnemigoSpeedGear2D : MonoBehaviour, ISlowdownable
 {
+    [SerializeField] private ProyectileSO datosProyectile;
+
     [Header("Movimiento del proyectil")]
-    [SerializeField] private float velocidadBase = 6f;
     [SerializeField] private Vector2 direccion = Vector2.left;
 
     private Rigidbody2D rb;
@@ -21,7 +20,7 @@ public class ProyectilEnemigoSpeedGear2D : MonoBehaviour, ISlowdownable
     {
         AplicarVelocidad();
     }
-
+    
     // DIRECCION DEL PROYECTIL
     public void Inicializar(Vector2 nuevaDireccion)
     {
@@ -45,7 +44,7 @@ public class ProyectilEnemigoSpeedGear2D : MonoBehaviour, ISlowdownable
 
         rb.linearVelocity =
             direccion.normalized *
-            velocidadBase *
+            datosProyectile.ProyectileSpeed *
             SpeedGearManager.VelocidadGlobal;
     }
 
@@ -67,10 +66,11 @@ public class ProyectilEnemigoSpeedGear2D : MonoBehaviour, ISlowdownable
         impactoRegistrado = true;
 
         // Ejecutar el daño mediante la interfaz
-        objetivo.TakeDamage();
+        objetivo.TakeDamage(datosProyectile.Damage);
 
         Debug.Log("Daño aplicado mediante IDamageable");
 
         Destroy(gameObject);
     }
+
 }

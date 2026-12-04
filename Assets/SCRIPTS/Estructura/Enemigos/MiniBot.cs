@@ -1,57 +1,133 @@
-
-
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class MiniBot : BaseEnemy
 {
-    [Header("Estado del enemigo")]
-    [SerializeField] private EnemyStates estadoActual;
+    [Header("Componentes")]
+    [SerializeField] private EnemyBaseSO datos;
+    [SerializeField] private EsbirroSO datosEsbirro; 
+    protected override EnemyBaseSO Data => datos;
+    protected override EsbirroSO DataEsbirro => datosEsbirro;
+    private BaseStats stats;
 
-    private void Start()
+    [Header("Ataque")]
+    protected float ataquesRealizados;
+    /*Los dos prefabs, prefabAttack1 y prefabAttack2, tienen que llevar ProyectilEnemigoSpeedGear2D*/
+
+    [SerializeField] private Transform puntoDisparo;
+    protected override float VelocidadBase => stats.BaseSpeed;
+    
+    [Header("Salto")]
+    [SerializeField] private float jumpForce = 6f;
+    [SerializeField] private float alturaParaSaltar = 1f;
+    [SerializeField] private float tiempoEntreSaltos = 0.5f;
+    private float tiempoDesdeSalto;
+
+    //[Header("Actions")]
+    public  event System.Action OnIdle;
+    public event System.Action OnJump;
+    public event System.Action<Vector2> MiniBotIsMoving;
+
+    protected override void Awake()
     {
-        SwitchTo(EnemyStates.Born);
+        stats = new BaseStats(3);
+        base.Awake();
     }
 
     private void FixedUpdate()
     {
-        if (jugador == null) return;
+        Vector2 movimiento = ComprobarMovimiento();
+        if (movimiento != Vector2.zero)
+            MiniBotIsMoving?.Invoke(movimiento);
+        IniciarRecuperacion();
 
-        if (estadoActual != EnemyStates.Born &&
-            estadoActual != EnemyStates.FoundPlayer)
-            return;
+        /*
+         *debug porque no lo detecta 
+Debugear el enlance que genera esa llamada
 
-        float distanciaJugador = Vector2.Distance(
-            transform.position,
-            jugador.position
-        );
 
-        if (distanciaJugador <= distanciaAtaque)
+1) MiniBot 
+2) BaseEnemy toma el script de objetivo = GetComponent<EnemyTarget>(); y de ahí accede al método Buscar en el script Enemy Target
+3) y la función buscar se da 
+recomendacion es hacer que el manager sea conciente de quien es el player actualmente y guarde ese dato
+*/
+
+        if (jugador == null)
         {
-            if (estadoActual != EnemyStates.FoundPlayer)
-            {
-                SwitchTo(EnemyStates.FoundPlayer);
-            }
-
-            // Usa el prefab particular del MiniBot.
-            IntentarAtacar();
+           // BuscarJugador(characterType); aqui hay error
             return;
         }
 
-        if (estadoActual != EnemyStates.Born)
-        {
-            SwitchTo(EnemyStates.Born);
-        }
+        tiempoEnEstado += Time.fixedDeltaTime;
+        float distancia = DistanciaAlJugador();
+        // ------------- sWITCHcASES
 
-        PerseguirJugador();
+        switch (estadoActual)
+        {
+            case EnemyStates.Idle:
+                Detener();
+                OnIdle?.Invoke();  
+                if (distancia <= Data.FollowDistance)
+                    SwitchTo(EnemyStates.Born);
+                break;
+
+            case EnemyStates.Born:
+                if (distancia > Data.FollowDistance)
+                {
+                    SwitchTo(EnemyStates.CycleAround);
+                    Detener();
+                    break;
+                }
+
+                if (distancia <= Data.AttackDistance)
+                {
+                    SwitchTo(EnemyStates.FoundPlayer);
+                    break;
+                }
+                PerseguirJugador();
+                IntentarSaltar();
+                break;
+
+            case EnemyStates.FoundPlayer:
+                if (distancia > Data.AttackDistance)
+                {
+                    SwitchTo(EnemyStates.CycleAround);
+                    Detener();
+                    break;
+                }
+
+                if (tiempoEnEstado >= Data.BeforeAttackMaxTime)
+                    IntentarAtacar();
+                break;
+
+            case EnemyStates.CycleAround:
+                if (distancia > Data.FollowDistance)
+                {
+                    SwitchTo(EnemyStates.Idle);
+                    break;
+                }
+
+                Patrullar();
+
+                if (tiempoEnEstado >= Data.BeforeRepositioningMaxTime)
+                    SwitchTo(EnemyStates.Born);
+                break;
+        }
+    }
+    protected override void Start() 
+    { 
+        base.Start();
+        
     }
 
-    protected override void SwitchTo(EnemyStates current)
+    protected override void AlEntrarEstado(EnemyStates estado)
     {
-        estadoActual = current;
-
-        switch (current)
+        switch (estado)
         {
+            case EnemyStates.Idle:
+                Debug.Log("MiniBot en espera");
+                break;
+
             case EnemyStates.Born:
                 Debug.Log("MiniBot persiguiendo al Player");
                 break;
@@ -61,11 +137,11 @@ public class MiniBot : BaseEnemy
                 break;
 
             case EnemyStates.CycleAround:
-                // Pendiente.
+                IniciarPatrulla();
+                Debug.Log("MiniBot patrullando");
                 break;
 
             case EnemyStates.TakeDamage:
-                // Pendiente.
                 break;
 
             case EnemyStates.OnDeath:
@@ -75,13 +151,51 @@ public class MiniBot : BaseEnemy
         }
     }
 
-    protected override void SwitchTo(CooldownType current)
+
+    // ------------- FUNCIONES
+
+    protected override void Atacar()
     {
-        base.SwitchTo(current);
+        GameObject prefab = Random.value < 0.5f ? DataEsbirro.prefabAttack1 : DataEsbirro.prefabAttack2;
+        if (prefab == null) return;
+
+        Vector2 origen = puntoDisparo != null ? (Vector2)puntoDisparo.position : rb.position;
+
+        GameObject bala = Instantiate(prefab, origen, Quaternion.identity);
+        Destroy(bala, 5f);
+
+
+        //el script del proyectil que compara el tag de player y hace daño y respeta el tiempo de speedgear
+        ProyectilEnemigoSpeedGear2D proyectil = bala.GetComponent<ProyectilEnemigoSpeedGear2D>();
+        if (proyectil != null)
+        {
+            Vector2 direccion = (Vector2)jugador.position - origen;
+            if (direccion.sqrMagnitude < 0.001f)
+                direccion = Vector2.left;
+
+            proyectil.Inicializar(direccion.normalized);
+        }
+
+        ataquesRealizados++;
+        Debug.Log(name + " disparo su ataque");
     }
 
-    protected override void SwitchTo(RecoveryType current)
+    private void IntentarSaltar()
     {
-        base.SwitchTo(current);
+        if (colgado || enPared) return;
+
+        tiempoDesdeSalto += Time.fixedDeltaTime;
+
+        if (!EstaEnSuelo()) return;
+        if (tiempoDesdeSalto < tiempoEntreSaltos) return;
+        if (jugador.position.y - rb.position.y < alturaParaSaltar) return;
+
+        rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
+        rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+
+        tiempoDesdeSalto = 0f;
+        OnJump?.Invoke();
     }
+
+
 }

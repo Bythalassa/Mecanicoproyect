@@ -1,23 +1,36 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
+
 public class camara : MonoBehaviour
 {
-    [SerializeField] private Transform target;
-    [SerializeField] private float followSpeed;
-    public Vector2 Offset;
+    [SerializeField] private float followSpeed = 5f;
+    [SerializeField] private float radiusMovement = 1.7f;
 
-    public float DinamicCamera;
-    void Update()
+
+    private Transform target;
+
+    private void Update()
     {
-        Vector3 targetPos = new Vector3(
-            target.transform.position.x + Offset.x,
-            target.transform.position.y + Offset.y,
-            -10);
-        Vector3 mousePos = Camera.main.ScreenToViewportPoint(Mouse.current.position.ReadValue()) -
-            new Vector3(0.5f, 0.5f, 0.5f);
-        Vector3 DinamicPos = targetPos + mousePos * DinamicCamera;
 
+        GameObject player = GameObject.FindWithTag("Birdbot");
+        if (player == null)
+            player = GameObject.FindWithTag("Player");
 
-        transform.position = Vector3.Lerp(transform.position, DinamicPos, followSpeed * Time.deltaTime);
+        target = player.transform;
+
+        Vector3 myPos = transform.position;
+        Vector3 filterPos = new Vector3(target.position.x, target.position.y, myPos.z);
+
+        if (Vector3.Distance(filterPos, myPos) > radiusMovement)
+        {
+            Vector3 direction = (filterPos - myPos).normalized;
+            transform.position += direction * followSpeed * Time.deltaTime;
+        }
+
+        if (target.CompareTag("Birdbot"))
+        {
+            transform.position = filterPos;
+            return;
+        }
+
     }
 }

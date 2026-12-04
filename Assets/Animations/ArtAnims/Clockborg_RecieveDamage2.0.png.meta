@@ -1,0 +1,280 @@
+fileFormatVersion: 2
+guid: b32bc9cc8149e9245baff24aae622b19
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1849474469266161653
+    second: Clockborg_RecieveDamage2.0_0
+  - first:
+      213: 3375274357825634663
+    second: Clockborg_RecieveDamage2.0_1
+  - first:
+      213: 7144515170872443264
+    second: Clockborg_RecieveDamage2.0_2
+  - first:
+      213: -7017658404502285670
+    second: Clockborg_RecieveDamage2.0_3
+  - first:
+      213: -1126385793220711650
+    second: Clockborg_RecieveDamage2.0_4
+  - first:
+      213: -9160447540014981410
+    second: Clockborg_RecieveDamage2.0_5
+  - first:
+      213: 3401907442425012448
+    second: Clockborg_RecieveDamage2.0_6
+  - first:
+      213: 1302789481016988220
+    second: Clockborg_RecieveDamage2.0_7
+  - first:
+      213: -7369061245140585443
+    second: Clockborg_RecieveDamage2.0_8
+  - first:
+      213: 1588776602875435246
+    second: Clockborg_RecieveDamage2.0_9
+  - first:
+      213: 2963512982493678020
+    second: Clockborg_RecieveDamage2.0_10
+  - first:
+      213: -8181459347960959333
+    second: Clockborg_RecieveDamage2.0_11
+  - first:
+      213: -4333345715508854925
+    second: Clockborg_RecieveDamage2.0_12
+  - first:
+      213: 6679567410053036875
+    second: Clockborg_RecieveDamage2.0_13
+  - first:
+      213: 499754138987181059
+    second: Clockborg_RecieveDamage2.0_14
+  - first:
+      213: -768157614610673150
+    second: Clockborg_RecieveDamage2.0_15
+  - first:
+      213: 6095333967470793005
+    second: Clockborg_RecieveDamage2.0_16
+  - first:
+      213: 52302314889139463
+    second: Clockborg_RecieveDamage2.0_17
+  - first:
+      213: -8999291804038093753
+    second: Clockborg_RecieveDamage2.0_18
+  - first:
+      213: -648184246107876629
+    second: Clockborg_RecieveDamage2.0_19
+  - first:
+      213: -6245111661165859094
+    second: Clockborg_RecieveDamage2.0_20
+  - first:
+      213: -292010322109617670
+    second: Clockborg_RecieveDamage2.0_21
+  - first:
+      213: -4584973471311350255
+    second: Clockborg_RecieveDamage2.0_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 490
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Clockborg_RecieveDamage2.0_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 2048
+        height: 2048
+      alignment: 9
+      pivot: {x: 0.50342596, y: 0.091644384}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b008c36e4c85556e0800000000000000
+      internalID: -1849474469266161653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clockborg_RecieveDamage2.0_1
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 0
+        width: 2048
+        height: 2048
+      alignment: 9
+      pivot: {x: 0.49599683, y: 0.08742827}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7618ead352267de20800000000000000
+      internalID: 3375274357825634663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clockborg_RecieveDamage2.0_2
+      rect:
+        serializedVersion: 2
+        x: 4096
+        y: 0
+        width: 2048
+        height: 2048
+      alignment: 9
+      pivot: {x: 0.49533725, y: 0.082092315}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 081cd34d1ba662360800000000000000
+      internalID: 7144515170872443264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clockborg_RecieveDamage2.0_3
+      rect:
+        serializedVersion: 2
+        x: 6144
+        y: 0
+        width: 2048
+        height: 2048
+      alignment: 9
+      pivot: {x: 0.4989395, y: 0.08361423}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a925b9cbcd44c9e90800000000000000
+      internalID: -7017658404502285670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: c2d8f6bc89c82994080a90fe513c82ba
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":4.0,"y":1.0},"gridSpriteSize":{"x":2048.0,"y":2048.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Clockborg_RecieveDamage2.0_0: -1849474469266161653
+      Clockborg_RecieveDamage2.0_1: 3375274357825634663
+      Clockborg_RecieveDamage2.0_2: 7144515170872443264
+      Clockborg_RecieveDamage2.0_3: -7017658404502285670
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

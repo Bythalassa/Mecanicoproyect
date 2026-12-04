@@ -5,6 +5,8 @@ TagManager:
   serializedVersion: 3
   tags:
   - AtaqueEnemigo
+  - Ground
+  - Birdbot
   layers:
   - Default
   - TransparentFX
@@ -14,12 +16,12 @@ TagManager:
   - UI
   - Suelo
   - Destructible
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
+  - PlayerBullet
+  - Player
+  - BackgroundLow
+  - Enemigos
+  - plataformaColgable
+  - plataformaVertical
   - 
   - 
   - 
@@ -39,6 +41,9 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: FortressBuenEstado
+    uniqueID: 4043458185
+    locked: 0
   - name: Default
     uniqueID: 0
     locked: 0

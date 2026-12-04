@@ -1,10 +1,34 @@
 
+// PlayerEnums
+
+public enum CharacterType
+{
+    Clockborg,
+    Clocksiniester,
+    Birdbot
+}
+
+public enum ActualCharacter 
+{
+    ActualClockborg,
+    ActualClocksiniester,
+    ActualBirdbot,
+}
+
+
+// enemyEnums
+
 public enum RecoveryType
 {
     EasyIn,
     EasyOut,
     EasyOutEasyIn,
-    EasyInEasyOut
+}
+public enum RecoveryCases
+{
+    LevelUno,
+    LevelDos,
+    LevelTres,
 }
 
 public enum CooldownType
@@ -16,6 +40,7 @@ public enum CooldownType
 
 public enum EnemyStates
 {
+    Idle,
     Born,
     FoundPlayer,
     CycleAround,

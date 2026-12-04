@@ -1,0 +1,287 @@
+fileFormatVersion: 2
+guid: db20f74180ed9964196179ae10503d89
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8006638993386559468
+    second: Clockborg_fall201_0
+  - first:
+      213: -3036270045229089370
+    second: Clockborg_fall201_1
+  - first:
+      213: 6863450210013907530
+    second: Clockborg_fall201_2
+  - first:
+      213: 7128107047061288671
+    second: Clockborg_fall201_3
+  - first:
+      213: 4708958890961391925
+    second: Clockborg_fall201_4
+  - first:
+      213: -3161449228925599678
+    second: Clockborg_fall201_5
+  - first:
+      213: 6980651899484645239
+    second: Clockborg_fall201_6
+  - first:
+      213: -5506165320264959306
+    second: Clockborg_fall201_7
+  - first:
+      213: -5701330425176458346
+    second: Clockborg_fall201_8
+  - first:
+      213: 7010395641459956524
+    second: Clockborg_fall201_9
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 500
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Clockborg_fall201_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1751
+        width: 1866
+        height: 1751
+      alignment: 9
+      pivot: {x: 0.49231425, y: 0.06272859}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 418276aa144b2e090800000000000000
+      internalID: -8006638993386559468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clockborg_fall201_1
+      rect:
+        serializedVersion: 2
+        x: 1875
+        y: 1751
+        width: 1866
+        height: 1751
+      alignment: 9
+      pivot: {x: 0.50000024, y: 0.0301971}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6adf5ff0b700dd5d0800000000000000
+      internalID: -3036270045229089370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clockborg_fall201_2
+      rect:
+        serializedVersion: 2
+        x: 3803
+        y: 1757
+        width: 1724
+        height: 1745
+      alignment: 9
+      pivot: {x: 0.49460992, y: 0.035923928}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4a85751a9fdf3f50800000000000000
+      internalID: 6863450210013907530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clockborg_fall201_3
+      rect:
+        serializedVersion: 2
+        x: 5598
+        y: 1751
+        width: 1866
+        height: 1751
+      alignment: 9
+      pivot: {x: 0.48700166, y: 0.037025996}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd6fb0dc79f1ce260800000000000000
+      internalID: 7128107047061288671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clockborg_fall201_4
+      rect:
+        serializedVersion: 2
+        x: 3742
+        y: 0
+        width: 1861
+        height: 1757
+      alignment: 9
+      pivot: {x: 0.5018264, y: 0.059213866}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 531dba58925995140800000000000000
+      internalID: 4708958890961391925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Clockborg_fall201_5
+      rect:
+        serializedVersion: 2
+        x: 5598
+        y: 0
+        width: 1866
+        height: 1751
+      alignment: 9
+      pivot: {x: 0.5499052, y: 0.07752665}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24005762da64024d0800000000000000
+      internalID: -3161449228925599678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5c36f5fd386e04b4281ceeec4b6ef32a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":4.0,"y":2.0},"gridSpriteSize":{"x":1866.0,"y":1751.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Clockborg_fall201_0: -8006638993386559468
+      Clockborg_fall201_1: -3036270045229089370
+      Clockborg_fall201_2: 6863450210013907530
+      Clockborg_fall201_3: 7128107047061288671
+      Clockborg_fall201_4: 4708958890961391925
+      Clockborg_fall201_5: -3161449228925599678
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

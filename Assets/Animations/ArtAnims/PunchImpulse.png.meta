@@ -1,0 +1,292 @@
+fileFormatVersion: 2
+guid: 84efda46111d5d349a98ae144f87076b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -691834861558335395
+    second: PunchImpulse_0
+  - first:
+      213: 7579296101828490712
+    second: PunchImpulse_1
+  - first:
+      213: 1602087736285137510
+    second: PunchImpulse_2
+  - first:
+      213: 5057526942112427441
+    second: PunchImpulse_3
+  - first:
+      213: 357948438328250937
+    second: PunchImpulse_4
+  - first:
+      213: 9206708207477048443
+    second: PunchImpulse_5
+  - first:
+      213: -6315620746725245763
+    second: PunchImpulse_6
+  - first:
+      213: -3064951696854976201
+    second: PunchImpulse_7
+  - first:
+      213: -3752067937057361525
+    second: PunchImpulse_8
+  - first:
+      213: -1787376628987153661
+    second: PunchImpulse_9
+  - first:
+      213: -8790887071513872675
+    second: PunchImpulse_10
+  - first:
+      213: 806911015204125357
+    second: PunchImpulse_11
+  - first:
+      213: 9215394379718116039
+    second: PunchImpulse_12
+  - first:
+      213: -3180345226706321462
+    second: PunchImpulse_13
+  - first:
+      213: -3986672453044245452
+    second: PunchImpulse_14
+  - first:
+      213: 4309737793293910392
+    second: PunchImpulse_15
+  - first:
+      213: -1814919960026862273
+    second: PunchImpulse_16
+  - first:
+      213: 5355245613155474732
+    second: PunchImpulse_17
+  - first:
+      213: 6167201313133962858
+    second: PunchImpulse_18
+  - first:
+      213: 6269418457794981118
+    second: PunchImpulse_19
+  - first:
+      213: 5532652483014329164
+    second: PunchImpulse_20
+  - first:
+      213: -3725718389106769758
+    second: PunchImpulse_21
+  - first:
+      213: 2246312474922545037
+    second: PunchImpulse_22
+  - first:
+      213: 1642618395535089107
+    second: PunchImpulse_23
+  - first:
+      213: -6582737385605405316
+    second: PunchImpulse_24
+  - first:
+      213: 8590604354492783141
+    second: PunchImpulse_25
+  - first:
+      213: -2990719429506813206
+    second: PunchImpulse_26
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 116
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PunchImpulse_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 55
+        width: 432
+        height: 390
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d587591ebdb1666f0800000000000000
+      internalID: -691834861558335395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PunchImpulse_1
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 76
+        width: 395
+        height: 343
+      alignment: 9
+      pivot: {x: 0.4999997, y: -0.000000044408452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d57df4d5a11f2960800000000000000
+      internalID: 7579296101828490712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PunchImpulse_2
+      rect:
+        serializedVersion: 2
+        x: 1016
+        y: 70
+        width: 379
+        height: 349
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66a0944de42cb3610800000000000000
+      internalID: 1602087736285137510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PunchImpulse_3
+      rect:
+        serializedVersion: 2
+        x: 1524
+        y: 0
+        width: 400
+        height: 417
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bd249a35f1ff2640800000000000000
+      internalID: 5057526942112427441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 9fcd5957c038b684296ab6239edb6013
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":4.0,"y":1.0},"gridSpriteSize":{"x":508.0,"y":489.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.0},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":7,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      PunchImpulse_0: -691834861558335395
+      PunchImpulse_1: 7579296101828490712
+      PunchImpulse_2: 1602087736285137510
+      PunchImpulse_3: 5057526942112427441
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

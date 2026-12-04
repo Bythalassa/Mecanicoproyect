@@ -3,19 +3,17 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
-public class ToxicBot : BaseEnemy
+public class ToxicBot : MonoBehaviour //BaseEnemy
 {
-    [Header("Estado del enemigo")]
-    [SerializeField] private EnemyStates estadoActual;
 
+    /*
     private void Start()
     {
         SwitchTo(EnemyStates.Born);
     }
-
     private void FixedUpdate()
     {
-        if (jugador == null) return;
+        //if (jugador == null) return;
 
         if (estadoActual != EnemyStates.Born &&
             estadoActual != EnemyStates.FoundPlayer)
@@ -23,10 +21,10 @@ public class ToxicBot : BaseEnemy
 
         float distanciaJugador = Vector2.Distance(
             transform.position,
-            jugador.position
+            //jugador.position
         );
 
-        if (distanciaJugador <= distanciaAtaque)
+       // if (distanciaJugador <= distanciaAtaque)
         {
             if (estadoActual != EnemyStates.FoundPlayer)
             {
@@ -34,7 +32,7 @@ public class ToxicBot : BaseEnemy
             }
 
             // Ataca mientras el Player este cerca.
-            IntentarAtacar();
+           // IntentarAtacar();
             return;
         }
 
@@ -43,7 +41,7 @@ public class ToxicBot : BaseEnemy
             SwitchTo(EnemyStates.Born);
         }
 
-        PerseguirJugador();
+       // PerseguirJugador();
     }
 
     protected override void SwitchTo(EnemyStates current)
@@ -84,4 +82,6 @@ public class ToxicBot : BaseEnemy
     {
         base.SwitchTo(current);
     }
+}
+*/
 }
