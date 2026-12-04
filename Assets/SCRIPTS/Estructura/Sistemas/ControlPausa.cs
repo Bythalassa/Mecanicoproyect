@@ -21,7 +21,7 @@ public class ControlPausa : MonoBehaviour
     public void ReiniciarJuego()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene("OnboardingLv");
+        SceneManager.LoadScene("JerenTest");
     }
 
     public void VolverMenu()
