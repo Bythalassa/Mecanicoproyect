@@ -1816,6 +1816,50 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 677290718}
   m_CullTransparentMesh: 1
+--- !u!1 &719934431
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 719934433}
+  - component: {fileID: 719934432}
+  m_Layer: 0
+  m_Name: GameStatePlayerData
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &719934432
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 719934431}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f51363c1b96e06458960b952b8e6116, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameStatePlayerData
+--- !u!4 &719934433
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 719934431}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.48871, y: 0.01886, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &730862416
 GameObject:
   m_ObjectHideFlags: 0
@@ -2210,7 +2254,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e4316f111f60944468d9496f47bb71a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FeedbackGolpeCamara
-  enemigo: {fileID: 2137493702}
+  enemigo: {fileID: 0}
 --- !u!1 &891037179
 GameObject:
   m_ObjectHideFlags: 0
@@ -2500,6 +2544,14 @@ GameObject:
   - component: {fileID: 963582754}
   - component: {fileID: 963582753}
   - component: {fileID: 963582757}
+  - component: {fileID: 963582765}
+  - component: {fileID: 963582764}
+  - component: {fileID: 963582763}
+  - component: {fileID: 963582762}
+  - component: {fileID: 963582761}
+  - component: {fileID: 963582760}
+  - component: {fileID: 963582759}
+  - component: {fileID: 963582758}
   m_Layer: 3
   m_Name: MiniBot_Prueba
   m_TagString: Untagged
@@ -2667,17 +2719,134 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d215f90e146bdd8478165f233d608577, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MiniBot
-  vidaMaxima: 70
-  danioRecibido: 10
+  pies: {fileID: 0}
+  radioPies: 0.1
+  capaSuelo:
+    serializedVersion: 2
+    m_Bits: 0
+  datos: {fileID: 0}
+  datosEsbirro: {fileID: 0}
+  puntoDisparo: {fileID: 593373394}
+  jumpForce: 6
+  alturaParaSaltar: 1
+  tiempoEntreSaltos: 0.5
+--- !u!114 &963582758
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 963582751}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81b3d0ff668d97945b2bd0e390ff7cf4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemySeparation
+  capaEnemigos:
+    serializedVersion: 2
+    m_Bits: 0
+--- !u!114 &963582759
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 963582751}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e45b2912b15a634889606b158e0e307, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyPatrol
+--- !u!114 &963582760
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 963582751}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10b98bbd5cec8e1479dcfddd4ceeec05, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyMotor
+  fuerzaPegado: 2
+--- !u!114 &963582761
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 963582751}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e60c7035c882a53488e700dfe89a865d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemySurface
+  pies: {fileID: 0}
+  radioPies: 0.1
+  capaSuelo:
+    serializedVersion: 2
+    m_Bits: 0
+  capaColgable:
+    serializedVersion: 2
+    m_Bits: 0
+  capaPared:
+    serializedVersion: 2
+    m_Bits: 0
+  alturaCentro: 0.5
+--- !u!114 &963582762
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 963582751}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e9974d372d71b540bb55830edee0340, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAttackTimer
   cooldownFast: 0.5
   cooldownMedium: 1
   cooldownSlow: 2
-  jugador: {fileID: 320125520}
-  velocidadMovimiento: 5
-  distanciaAtaque: 1.5
-  prefabAtaque: {fileID: 6888196930954327813, guid: 63e1cedc96e8e57428ea6b6aa17f731c, type: 3}
-  puntoDisparo: {fileID: 593373394}
-  estadoActual: 0
+--- !u!114 &963582763
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 963582751}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f4bd16d83608cf4592b30eee5aba06e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyRecovery
+  recuperacionLenta: 0.05
+  recuperacionMedia: 0.15
+--- !u!114 &963582764
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 963582751}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cac9223fecf8e8648b98f4bf39fe99ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyTarget
+--- !u!114 &963582765
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 963582751}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d81d2968a311bf24cadca059ae3ce506, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyLife
 --- !u!1 &1023725403
 GameObject:
   m_ObjectHideFlags: 0
@@ -3122,7 +3291,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6961f7dcd8891af4d84afaa84bbe8ea5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MensajeEnemigoDerrotado
-  enemigo: {fileID: 2137493702}
+  enemigo: {fileID: 0}
   textoDerrotado: {fileID: 891037179}
   duracionMensaje: 2
 --- !u!4 &1150625689
@@ -19015,10 +19184,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 77215a01a6b9eff4aa7fb7ff77deb030, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::camara
-  target: {fileID: 320125520}
   followSpeed: 5
-  Offset: {x: 0, y: 0}
-  DinamicCamera: 0
+  radiusMovement: 1.7
 --- !u!1 &1496941530
 GameObject:
   m_ObjectHideFlags: 0
@@ -45097,7 +45264,6 @@ GameObject:
   - component: {fileID: 2137493699}
   - component: {fileID: 2137493698}
   - component: {fileID: 2137493701}
-  - component: {fileID: 2137493702}
   m_Layer: 3
   m_Name: Enemy
   m_TagString: Untagged
@@ -45225,19 +45391,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &2137493702
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2137493697}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 517ff7ba8f2128a429f256d0f87d7678, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::VidaEnemigo2D
-  vidaMaxima: 50
 --- !u!1 &2139380146
 GameObject:
   m_ObjectHideFlags: 0
@@ -45270,17 +45423,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d3be4837b898234486ee697b5abd22b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToxicBot
-  vidaMaxima: 100
-  danioRecibido: 10
-  cooldownFast: 0.5
-  cooldownMedium: 1
-  cooldownSlow: 2
-  jugador: {fileID: 320125520}
-  velocidadMovimiento: 3
-  distanciaAtaque: 1.2
-  prefabAtaque: {fileID: 6888196930954327813, guid: cd1a2a1b6170af646833e944f3ab7fc9, type: 3}
-  puntoDisparo: {fileID: 1886567986}
-  estadoActual: 0
 --- !u!50 &2139380148
 Rigidbody2D:
   serializedVersion: 5
@@ -45450,3 +45592,4 @@ SceneRoots:
   - {fileID: 1047854730}
   - {fileID: 730862419}
   - {fileID: 150241750}
+  - {fileID: 719934433}

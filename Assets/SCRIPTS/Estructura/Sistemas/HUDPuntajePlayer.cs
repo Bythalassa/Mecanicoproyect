@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using TMPro;
 
@@ -8,8 +9,6 @@ public class HUDPuntajePlayer : MonoBehaviour
 
     [Header("Puntaje")]
     [SerializeField] private int puntosPorEnemigo = 100;
-
-    //private int puntajeActual;
 
     private void OnEnable()
     {
@@ -22,12 +21,9 @@ public class HUDPuntajePlayer : MonoBehaviour
         BaseEnemy.OnEnemyKilled -= SumarPuntaje;
     }
 
-    private void SumarPuntaje()
+    private void SumarPuntaje(BaseEnemy enemigo)
     {
-
         GameStatePlayerData.Instance.AñadirPuntaje(puntosPorEnemigo);
-
-        //puntajeActual += puntosPorEnemigo;
 
         ActualizarTexto();
 

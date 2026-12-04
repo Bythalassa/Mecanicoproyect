@@ -21,7 +21,6 @@ public class InputClocksiniesterController
     #endregion
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-
     public static void Initialize()
     {
         inputs = new InputActionsGeneral();
@@ -36,7 +35,6 @@ public class InputClocksiniesterController
         inputs.Clocksiniester.Spin.canceled += OnSpinCanceled;
         inputs.Clocksiniester.Attack.performed += OnAttackPerformed;
         inputs.Clocksiniester.Speedgear.performed += OnSpeedGearPerformed;
-
     }
 
     private static void OnWalkUpsidedownPerformed(InputAction.CallbackContext context)
@@ -67,7 +65,7 @@ public class InputClocksiniesterController
 
     private static void OnPunchImpulseCanceled(InputAction.CallbackContext context)
     {
-        OnPunchImpulseFinish.Invoke();
+        OnPunchImpulseFinish?.Invoke();
     }
 
     private static void OnSpinPerformed(InputAction.CallbackContext context)
@@ -78,16 +76,15 @@ public class InputClocksiniesterController
     private static void OnSpinCanceled(InputAction.CallbackContext context)
     {
         OnCSSpinFinish?.Invoke();
-
     }
 
     private static void OnAttackPerformed(InputAction.CallbackContext context)
     {
         OnAttack?.Invoke();
     }
+
     private static void OnSpeedGearPerformed(InputAction.CallbackContext context)
     {
         OnSpeedGear?.Invoke();
     }
-
 }
