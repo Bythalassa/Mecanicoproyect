@@ -47,5 +47,20 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Suelo
+    uniqueID: 1115067219
+    locked: 0
+  - name: Pared
+    uniqueID: 1030533391
+    locked: 0
+  - name: Destructible
+    uniqueID: 4116109889
+    locked: 0
+  - name: PlataformaColgante
+    uniqueID: 2640885277
+    locked: 0
+  - name: PlataformaVertical
+    uniqueID: 2256324875
+    locked: 0
   m_RenderingLayers:
   - Default
