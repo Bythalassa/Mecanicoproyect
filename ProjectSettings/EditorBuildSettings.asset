@@ -6,16 +6,16 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes2/ESCENA_CONDICIONES/GameStart.unity
+    path: Assets/Scenes/ESCENA_CONDICIONES/GameStart.unity
     guid: 048b09d549c388446bf2998813e33ab5
   - enabled: 1
-    path: Assets/Scenes2/JerenTest.unity
+    path: Assets/Scenes/JerenTest.unity
     guid: d4773f02205aa294bb957fc0dc06804d
   - enabled: 1
-    path: Assets/Scenes2/ESCENA_CONDICIONES/Derrota.unity
+    path: Assets/Scenes/ESCENA_CONDICIONES/Derrota.unity
     guid: 6db8455fcd4459f4dbb3ac989a930893
   - enabled: 1
-    path: Assets/Scenes2/ESCENA_CONDICIONES/Victoria.unity
+    path: Assets/Scenes/ESCENA_CONDICIONES/Victoria.unity
     guid: 1088b1d80239dd446a671a55554940ff
   - enabled: 1
     path: Assets/Scenes2/JQUISPE.unity
