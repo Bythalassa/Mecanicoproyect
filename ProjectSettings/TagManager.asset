@@ -22,7 +22,7 @@ TagManager:
   - Enemigos
   - plataformaColgable
   - plataformaVertical
-  - 
+  - ignoreColission
   - 
   - 
   - 
@@ -46,6 +46,9 @@ TagManager:
     locked: 0
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: IgnoreColission
+    uniqueID: 1900407311
     locked: 0
   - name: Suelo
     uniqueID: 1115067219
