@@ -5,7 +5,7 @@ public class MenuGameStart : MonoBehaviour
 {
     public void IniciarJuego()
     {
-        SceneManager.LoadScene("OnboardingLv");
+        SceneManager.LoadScene("OnboardingLevel");
     }
 
     public void SalirJuego()

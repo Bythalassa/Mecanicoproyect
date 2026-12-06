@@ -21,12 +21,10 @@ public class GameStatePlayerData : MonoBehaviour
     private string escenaMenu = "GameStart";
     private EstadoJuego Estado = EstadoJuego.Jugando;
 
-    [Header("Vida de los personajes")]
+    [Header("Vida compartida de los personajes")]
     [SerializeField] private float vidaMaxima = 100f;
 
-    private float vidaClockborg;
-    private float vidaClocksiniester;
-    private float vidaBirdbot;
+    private float vidaActual;
 
     public ActualCharacter PersonajeActivo { get; private set; }
         = ActualCharacter.ActualClockborg;
@@ -42,9 +40,7 @@ public class GameStatePlayerData : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
-        vidaClockborg = vidaMaxima;
-        vidaClocksiniester = vidaMaxima;
-        vidaBirdbot = vidaMaxima;
+        vidaActual = vidaMaxima;
     }
 
     public void SeleccionarPersonaje(ActualCharacter personaje)
@@ -61,35 +57,16 @@ public class GameStatePlayerData : MonoBehaviour
         if (Estado == EstadoJuego.GameOver || danio <= 0f)
             return;
 
-        switch (personaje)
-        {
-            case ActualCharacter.ActualClockborg:
-                vidaClockborg -= danio;
-                if (vidaClockborg < 0f)
-                    vidaClockborg = 0f;
-                break;
+        vidaActual -= danio;
 
-            case ActualCharacter.ActualClocksiniester:
-                vidaClocksiniester -= danio;
-                if (vidaClocksiniester < 0f)
-                    vidaClocksiniester = 0f;
-                break;
+        if (vidaActual < 0f)
+            vidaActual = 0f;
 
-            case ActualCharacter.ActualBirdbot:
-                vidaBirdbot -= danio;
-                if (vidaBirdbot < 0f)
-                    vidaBirdbot = 0f;
-                break;
-        }
+        Debug.Log("Vida compartida: " + vidaActual);
 
-        Debug.Log("Vida de " + personaje + ": " + ObtenerVida(personaje));
+        OnVidaCambiada?.Invoke(ObtenerPorcentajeVida(personaje));
 
-        if (personaje == PersonajeActivo)
-        {
-            OnVidaCambiada?.Invoke(ObtenerPorcentajeVida(personaje));
-        }
-
-        if (ObtenerVida(personaje) <= 0f)
+        if (vidaActual <= 0f)
         {
             GameOver();
         }
@@ -97,19 +74,7 @@ public class GameStatePlayerData : MonoBehaviour
 
     public float ObtenerVida(ActualCharacter personaje)
     {
-        switch (personaje)
-        {
-            case ActualCharacter.ActualClockborg:
-                return vidaClockborg;
-
-            case ActualCharacter.ActualClocksiniester:
-                return vidaClocksiniester;
-
-            case ActualCharacter.ActualBirdbot:
-                return vidaBirdbot;
-        }
-
-        return 0f;
+        return vidaActual;
     }
 
     public float ObtenerPorcentajeVida(ActualCharacter personaje)
@@ -117,14 +82,12 @@ public class GameStatePlayerData : MonoBehaviour
         if (vidaMaxima <= 0f)
             return 0f;
 
-        return ObtenerVida(personaje) / vidaMaxima;
+        return vidaActual / vidaMaxima;
     }
 
     private void ReiniciarVidas()
     {
-        vidaClockborg = vidaMaxima;
-        vidaClocksiniester = vidaMaxima;
-        vidaBirdbot = vidaMaxima;
+        vidaActual = vidaMaxima;
     }
 
     private void GameOver()
