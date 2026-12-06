@@ -27,6 +27,17 @@ public class VidaPlayer : MonoBehaviour, IDamageable
         }
     }
 
+    private void OnEnable()
+    {
+        ActualizarPersonaje();
+    }
+
+    public void ActualizarPersonaje()
+    {
+        if (GameStatePlayerData.Instance == null) return;
+        GameStatePlayerData.Instance.ActualizarCurrent(personaje, transform);
+    }
+
     public void TakeDamage()
     {
         if (GameStatePlayerData.Instance == null)

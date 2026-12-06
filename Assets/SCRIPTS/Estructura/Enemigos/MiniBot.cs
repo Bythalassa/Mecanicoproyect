@@ -41,16 +41,6 @@ public class MiniBot : BaseEnemy
             MiniBotIsMoving?.Invoke(movimiento);
         IniciarRecuperacion();
 
-        /*
-         *debug porque no lo detecta 
-Debugear el enlance que genera esa llamada
-
-
-1) MiniBot 
-2) BaseEnemy toma el script de objetivo = GetComponent<EnemyTarget>(); y de ahí accede al método Buscar en el script Enemy Target
-3) y la función buscar se da 
-recomendacion es hacer que el manager sea conciente de quien es el player actualmente y guarde ese dato
-*/
 
         if (jugador == null)
         {

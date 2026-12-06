@@ -3,39 +3,41 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody2D))]
 public class EnemyTarget : MonoBehaviour
 {
-    public Transform Jugador { get; private set; }
+    /*esbirro tiene buscar y buscar jugador*/
 
     private Rigidbody2D rb;
+
+    public ActualCharacter JugadorActual { get; private set; }
+    public Transform Jugador { get; private set; }
+    public bool HayJugador => Jugador != null;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
     }
 
-    private void OnEnable()
+
+    private void Start()
     {
-        InputManagerController.OnCharacterChanged += AlCambiarPersonaje;
+        var gs = GameStatePlayerData.Instance;
+        if (gs == null) return;
+
+        JugadorActual = gs.PersonajeActivo;
+        Jugador = gs.JugadorTransform;
+        gs.OnPersonajeActualCambiado += CambiarJugador;
     }
 
-    private void OnDisable()
+    private void OnDestroy()
     {
-        InputManagerController.OnCharacterChanged -= AlCambiarPersonaje;
+        if (GameStatePlayerData.Instance != null)
+            GameStatePlayerData.Instance.OnPersonajeActualCambiado -= CambiarJugador;
     }
 
-    public void AlCambiarPersonaje(CharacterType tipo)
+    private void CambiarJugador(ActualCharacter personaje, Transform jugador)
     {
-        Buscar();
-    }
-
-    public void Buscar()
-    {
-
-        GameObject obj = GameObject.FindWithTag("Player");
-
-        if (obj == null)
-            obj = GameObject.FindWithTag("Birdbot");
-
-        Jugador = obj != null ? obj.transform : null;
+        JugadorActual = personaje;
+        Jugador = jugador;
+        Debug.Log("Enemigo: el jugador actual es " + personaje);
     }
 
     public float Distancia()
