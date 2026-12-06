@@ -4,6 +4,7 @@ using UnityEngine;
 public class ClockborgAnimatorController : MonoBehaviour
 {
     public Animator controller;
+    [SerializeField] private ClockborgInputController inputController;
 
     void Start()
     {
@@ -16,6 +17,11 @@ public class ClockborgAnimatorController : MonoBehaviour
         InputClockborgController.OnCallBirdbot += PlayCallAnimation;
 
     }
+    private void Update()
+    {
+        controller.SetBool("IsParedNear", inputController.isParedNear);
+    }
+
     private void SetGroundAnimation(bool value)
     {
         controller.SetBool("OnLand", value);
@@ -23,6 +29,11 @@ public class ClockborgAnimatorController : MonoBehaviour
 
     private void PlayMoveAnimation(Vector2 moveInput)
     {
+        if (inputController.isParedNear)
+        {
+            controller.SetBool("IsMoving", false);
+            return;
+        }
 
         controller.SetBool("IsMoving", moveInput.x != 0 ? true : false);
         //Debug.Log("IsMoving" + moveInput.x);
@@ -31,11 +42,13 @@ public class ClockborgAnimatorController : MonoBehaviour
 
     private void PlayJumpAnimation()
     {
+        if (inputController.isParedNear) return;
         controller.SetTrigger("OnJump");
     }
 
     private void PlayPunchJumpAnimation()
     {
+        if (inputController.isParedNear) return;
         controller.SetTrigger("OnCBPunchImpulse");
     }
 

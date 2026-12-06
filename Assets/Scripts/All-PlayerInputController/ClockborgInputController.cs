@@ -26,6 +26,14 @@ public class ClockborgInputController : MonoBehaviour
     private bool airPunchUsed;
     private bool canSpin;
 
+    [Header("Pared Check")]
+    [SerializeField] private Transform headCollisiomPared;
+    [SerializeField] private float ParedCheckRadius = 2f;
+
+    [SerializeField] private LayerMask paredRodarLayer;
+    public bool isParedNear;
+    private bool canPunchImpulse = true;
+
     [Header("BreakWall")]
     [SerializeField] private LayerMask destructible = ~0;
     [SerializeField] private float ImpactRadious = 1.75f;
@@ -93,6 +101,9 @@ public class ClockborgInputController : MonoBehaviour
         bool grounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
         /*Collider2D Physics2D.OverlapCircle(Vector2 punto, float radio, LayerMask capas);*/
 
+        Collider2D hitPared = Physics2D.OverlapCircle(headCollisiomPared.position, ParedCheckRadius, paredRodarLayer);
+        bool Parednear = hitPared != null;
+
         if (grounded != IsOnLand)
         {
             IsOnLand = grounded;
@@ -103,11 +114,17 @@ public class ClockborgInputController : MonoBehaviour
             OnLand?.Invoke(grounded);
         }
 
+        if (Parednear != isParedNear)
+        {
+            isParedNear = Parednear;
+            canPunchImpulse = !isParedNear;
+            //canPunchImpulse es true si !isParedNear
+        }
+
         if (canBreak)
         {
             RomperMuro();
         }
-
     }
 
     private void Move(Vector2 input)
@@ -130,10 +147,10 @@ public class ClockborgInputController : MonoBehaviour
 
     private void PunchImpulse()
     {
-        canBreak = true;
-
+        if (!canPunchImpulse) return;
         if (!IsOnLand && airPunchUsed) return;
         if (!IsOnLand) airPunchUsed = true;
+        canBreak = true;
 
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0);
         rb.AddForce(Vector2.up * PunchjumpForce, ForceMode2D.Impulse);
@@ -149,9 +166,7 @@ public class ClockborgInputController : MonoBehaviour
     private void Spin()
     {
         Debug.Log("SPIN ON");
-        canBreak = true;
         canSpin = true;
-
         OnSpin?.Invoke(true);
     }
 
@@ -159,7 +174,6 @@ public class ClockborgInputController : MonoBehaviour
     {
         Debug.Log("SPIN OFF");
         canSpin = false;
-        canBreak = false;
         OnSpin?.Invoke(false);
     }
 
