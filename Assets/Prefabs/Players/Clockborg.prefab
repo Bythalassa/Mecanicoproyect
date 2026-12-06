@@ -176,7 +176,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClockborgInputController
   speed: 6
-  normaljumpForce: 18
+  normaljumpForce: 19.5
   PunchjumpForce: 24
   IsOnLand: 0
   MoveInput: 0
@@ -191,7 +191,6 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   ImpactRadious: 1.75
-  danio: 10
   offsetImpacto: {x: 0, y: 0}
   escalarConTransform: 0
 --- !u!50 &1174863678047365929
