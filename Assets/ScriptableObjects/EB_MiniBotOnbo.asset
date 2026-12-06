@@ -15,7 +15,7 @@ MonoBehaviour:
   IsBoos: 0
   vida: 20
   FollowDistance: 30
-  AttackDistance: 1.2
+  AttackDistance: 20
   BeforeRepositioningMaxTime: 0.5
-  BeforeAttackMaxTime: 3
-  BeforeMovingMaxAttack: 2
+  BeforeAttackMaxTime: 1
+  BeforeMovingMaxAttack: 1.5

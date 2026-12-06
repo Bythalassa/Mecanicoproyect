@@ -1,6 +1,14 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
+/*Notas de debug para que el minibot ataque
+ 
+ 
+ 
+ */
+
+
+
 public class MiniBot : BaseEnemy
 {
     [Header("Componentes")]
@@ -64,6 +72,7 @@ public class MiniBot : BaseEnemy
             case EnemyStates.Born:
                 if (distancia > Data.FollowDistance)
                 {
+
                     SwitchTo(EnemyStates.CycleAround);
                     Detener();
                     break;
@@ -91,11 +100,6 @@ public class MiniBot : BaseEnemy
                 break;
 
             case EnemyStates.CycleAround:
-                if (distancia > Data.FollowDistance)
-                {
-                    SwitchTo(EnemyStates.Idle);
-                    break;
-                }
 
                 Patrullar();
 
@@ -167,7 +171,6 @@ public class MiniBot : BaseEnemy
         }
 
         ataquesRealizados++;
-        Debug.Log(name + " disparo su ataque");
     }
 
     private void IntentarSaltar()
