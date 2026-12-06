@@ -1,3 +1,4 @@
+
 using System;
 using UnityEngine;
 
@@ -9,12 +10,11 @@ public class ManagerInputController : MonoBehaviour
 
     private GameObject current;
 
-
     [Header("Countdown Delay BirdOnEnable")]
     private float DelaySpawn = 1.5f;
     private float timer;
-    public static event Action BirdAppears;
 
+    public static event Action BirdAppears;
 
     private void Start()
     {
@@ -24,7 +24,6 @@ public class ManagerInputController : MonoBehaviour
     private void Update()
     {
         if (InputManagerController.Current == CharacterType.Birdbot && !birdbotPrefab.activeSelf)
-        //ActiveSelf es
         {
             timer -= Time.deltaTime;
             Debug.Log(timer);
@@ -32,7 +31,6 @@ public class ManagerInputController : MonoBehaviour
             if (timer <= 0f)
             {
                 Activate(birdbotPrefab);
-
                 BirdAppears?.Invoke();
             }
         }
@@ -46,7 +44,6 @@ public class ManagerInputController : MonoBehaviour
     private void OnDisable()
     {
         InputManagerController.OnCharacterChanged -= CharacterChanged;
-
     }
 
     private void CharacterChanged(CharacterType Clocksiniesters)
@@ -54,7 +51,6 @@ public class ManagerInputController : MonoBehaviour
         if (InputManagerController.Current == CharacterType.Clockborg)
         {
             Activate(clockborgPrefab);
-
         }
         else if (InputManagerController.Current == CharacterType.Clocksiniester)
         {
@@ -69,8 +65,9 @@ public class ManagerInputController : MonoBehaviour
             Activate(clockborgPrefab);
         }
     }
-        private void Activate(GameObject next)
-        {
+
+    private void Activate(GameObject next)
+    {
         if (current != null)
             next.transform.position = current.transform.position;
 
@@ -79,11 +76,21 @@ public class ManagerInputController : MonoBehaviour
         birdbotPrefab.SetActive(next == birdbotPrefab);
 
         current = next;
-         }
 
+        if (GameStatePlayerData.Instance != null)
+        {
+            if (next == clockborgPrefab)
+            {
+                GameStatePlayerData.Instance.SeleccionarPersonaje(ActualCharacter.ActualClockborg);
+            }
+            else if (next == clocksiniesterPrefab)
+            {
+                GameStatePlayerData.Instance.SeleccionarPersonaje(ActualCharacter.ActualClocksiniester);
+            }
+            else if (next == birdbotPrefab)
+            {
+                GameStatePlayerData.Instance.SeleccionarPersonaje(ActualCharacter.ActualBirdbot);
+            }
+        }
+    }
 }
-
-
-
-
-

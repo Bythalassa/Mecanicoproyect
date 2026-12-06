@@ -1,16 +1,30 @@
 
+
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class MenuDerrota : MonoBehaviour
 {
     public void Reintentar()
     {
-        SceneManager.LoadScene("JerenTest");
+        if (GameStatePlayerData.Instance != null)
+        {
+            GameStatePlayerData.Instance.Reintentar();
+        }
+        else
+        {
+            Debug.LogError("No se encontro GameStatePlayerData");
+        }
     }
 
     public void VolverAlMenu()
     {
-        SceneManager.LoadScene("GameStart");
+        if (GameStatePlayerData.Instance != null)
+        {
+            GameStatePlayerData.Instance.IrAlMenu();
+        }
+        else
+        {
+            Debug.LogError("No se encontro GameStatePlayerData");
+        }
     }
 }

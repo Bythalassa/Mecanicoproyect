@@ -1,8 +1,7 @@
-/*
-    - [ ] y.Y
-*/
+
 using System;
 using UnityEngine;
+using MoreMountains.Feedbacks;
 
 public class ClockborgInputController : MonoBehaviour
 {
@@ -33,8 +32,16 @@ public class ClockborgInputController : MonoBehaviour
     [SerializeField] private bool escalarConTransform = false;
     private bool canBreak;
 
+    [Header("Audio Punch Impulse")]
+    [SerializeField] private MMF_Player punchImpulseFeedback;
+
+    [Header("Audio Rodar")]
+    [SerializeField] private MMF_Player rollFeedback;
+
     private Vector2 CentroImpacto => (Vector2)transform.position + offsetImpacto;
-    //  lossyScale es la escala final del objeto en el mundo, contando también la escala de todos sus padres.
+
+    // lossyScale es la escala final del objeto en el mundo,
+    // contando también la escala de todos sus padres.
     private float RadioReal => escalarConTransform
     ? ImpactRadious * (transform.lossyScale.x < 0 ? -transform.lossyScale.x : transform.lossyScale.x)
     : ImpactRadious;
@@ -59,10 +66,8 @@ public class ClockborgInputController : MonoBehaviour
         InputClockborgController.OnCallBirdbot += Call;
         InputClockborgController.OnCBSpinFinish += StopSpinAnimation;
 
-
         MoveInput = InputClockborgController.GetActualWalkDir().x;
     }
-
 
     private void OnDisable()
     {
@@ -81,8 +86,8 @@ public class ClockborgInputController : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         ClockborgAnimatorController = GetComponent<ClockborgAnimatorController>();
-
     }
+
     private void FixedUpdate()
     {
         rb.linearVelocity = new Vector2(MoveInput * speed, rb.linearVelocity.y);
@@ -91,6 +96,7 @@ public class ClockborgInputController : MonoBehaviour
             rb.AddForce(new Vector2(MoveInput * SpinForce, 0f), ForceMode2D.Force);
 
         bool grounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
+
         /*Collider2D Physics2D.OverlapCircle(Vector2 punto, float radio, LayerMask capas);*/
 
         if (grounded != IsOnLand)
@@ -107,7 +113,6 @@ public class ClockborgInputController : MonoBehaviour
         {
             RomperMuro();
         }
-
     }
 
     private void Move(Vector2 input)
@@ -138,19 +143,27 @@ public class ClockborgInputController : MonoBehaviour
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0);
         rb.AddForce(Vector2.up * PunchjumpForce, ForceMode2D.Impulse);
 
+        if (punchImpulseFeedback != null)
+        {
+            punchImpulseFeedback.PlayFeedbacks();
+        }
     }
 
     private void StopPunchImpulse()
-    {               
-        canBreak = false; 
+    {
+        canBreak = false;
     }
-
 
     private void Spin()
     {
         Debug.Log("SPIN ON");
         canBreak = true;
         canSpin = true;
+
+        if (rollFeedback != null)
+        {
+            rollFeedback.PlayFeedbacks();
+        }
 
         OnSpin?.Invoke(true);
     }
@@ -160,6 +173,12 @@ public class ClockborgInputController : MonoBehaviour
         Debug.Log("SPIN OFF");
         canSpin = false;
         canBreak = false;
+
+        if (rollFeedback != null)
+        {
+            rollFeedback.StopFeedbacks();
+        }
+
         OnSpin?.Invoke(false);
     }
 
@@ -175,32 +194,13 @@ public class ClockborgInputController : MonoBehaviour
             IBreakWall muro = coll.GetComponentInParent<IBreakWall>();
             if (muro != null) muro.AttackWall();
         }
-
-        /*
-        Collider2D[] Coll = Physics2D.OverlapCircleAll(CentroImpacto, RadioReal, destructible);
-
-        foreach (Collider2D coll in Coll)
-        {
-            if (coll.gameObject.GetComponent<IBreakWall>() != null)
-            {
-                coll.gameObject.GetComponent<IBreakWall>().AttackWall();
-            }
-        }*/
-
     }
-
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.GetComponent<IDamageable>() != null) 
+        if (collision.GetComponent<IDamageable>() != null)
         {
-            //->b
-            //->c
             OnHit?.Invoke();
-            //onhit2 (ondestroy) okay.-.
         }
     }
-
 }
-
-

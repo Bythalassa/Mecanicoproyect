@@ -1,9 +1,7 @@
-/*
-    - [ ] y.Y*/
 
 using System;
 using UnityEngine;
-
+using MoreMountains.Feedbacks;
 
 public class ClocksiniesterInputController : MonoBehaviour
 {
@@ -29,6 +27,12 @@ public class ClocksiniesterInputController : MonoBehaviour
 
     private Rigidbody2D rb;
 
+    [Header("Audio Punch Impulse")]
+    [SerializeField] private MMF_Player punchImpulseFeedback;
+
+    [Header("Audio Rodar")]
+    [SerializeField] private MMF_Player rollFeedback;
+
     public static event Action OnCSHit;
     public static event Action<bool> OnGround;
     public static Action<bool> OnCSSpin;
@@ -37,25 +41,11 @@ public class ClocksiniesterInputController : MonoBehaviour
     public Transform puntoDisparo;
     public float AttackRadius;
     [SerializeField] private GameObject balaMetalicaPrefab;
-    /*Información que deberia hacerse fetch desde un SO
-     -- BulletSpeed
-
-    -- municionActual--; (funcion que verifique si tiene municion), ademas que tenga referencia a una variante que suma municion dentro del script CollectAMMo.
-    -- siguienteDisparo = Time.time + tiempoEntreDisparos;
-    
-    -- sabiendo que el prefab de balametalica tiene un script que configura las siguientes caracteristicas:
-    +++ Velocidad
-    +++ Danio
-    +++ Tiempo Vida
-
-    que es caracteristicas y parametros podria establecer desde el script dispar
-    y que se mantiene en el prefab de la bala? 
-    
-     */
 
     [SerializeField] private float bulletSpeed = 10f;
     private Vector2 aimDir = Vector2.right;
 
+    private MMF_Player mmfPlayer;
 
     [Header("BreakWall")]
     [SerializeField] private LayerMask destructible = ~0;
@@ -65,11 +55,10 @@ public class ClocksiniesterInputController : MonoBehaviour
     private bool canBreak;
 
     private Vector2 CentroImpacto => (Vector2)transform.position + offsetImpacto;
-    //  lossyScale es la escala final del objeto en el mundo, contando también la escala de todos sus padres.
+
     private float RadioReal => escalarConTransform
     ? ImpactRadious * (transform.lossyScale.x < 0 ? -transform.lossyScale.x : transform.lossyScale.x)
     : ImpactRadious;
-
 
     private void OnEnable()
     {
@@ -86,9 +75,6 @@ public class ClocksiniesterInputController : MonoBehaviour
         MoveInput = InputClocksiniesterController.GetActualWalkDir().x;
     }
 
-    //controla la desubscripción de eventos cuando el objeto se desactiva
-    // hacerlo para todas los eventos
-
     private void OnDisable()
     {
         InputClocksiniesterController.OnWalkUpsidedown -= Move;
@@ -101,20 +87,20 @@ public class ClocksiniesterInputController : MonoBehaviour
         InputClocksiniesterController.OnCSSpinFinish -= StopSpinAnimation;
         AimController.OnAim -= UpdateAim;
 
-
         MoveInput = InputClocksiniesterController.GetActualWalkDir().x;
     }
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        mmfPlayer = GetComponent<MMF_Player>();
     }
+
     private void FixedUpdate()
     {
         rb.linearVelocity = new Vector2(MoveInput * speed, rb.linearVelocity.y);
 
         bool grounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
-        /*Collider2D Physics2D.OverlapCircle(Vector2 punto, float radio, LayerMask capas);*/
 
         if (grounded != isGrounded)
         {
@@ -158,6 +144,11 @@ public class ClocksiniesterInputController : MonoBehaviour
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0);
         rb.AddForce(Vector2.up * punchForce, ForceMode2D.Impulse);
         canBreak = true;
+
+        if (punchImpulseFeedback != null)
+        {
+            punchImpulseFeedback.PlayFeedbacks();
+        }
     }
 
     private void StopPunchImpulse()
@@ -170,6 +161,12 @@ public class ClocksiniesterInputController : MonoBehaviour
         canSpin2 = true;
         rb.AddForce(new Vector2(MoveInput * SpinForce, 5f), ForceMode2D.Force);
         canBreak = true;
+
+        if (rollFeedback != null)
+        {
+            rollFeedback.PlayFeedbacks();
+        }
+
         OnCSSpin?.Invoke(true);
     }
 
@@ -177,6 +174,12 @@ public class ClocksiniesterInputController : MonoBehaviour
     {
         canSpin2 = false;
         canBreak = false;
+
+        if (rollFeedback != null)
+        {
+            rollFeedback.StopFeedbacks();
+        }
+
         OnCSSpin?.Invoke(false);
     }
 
@@ -203,11 +206,14 @@ public class ClocksiniesterInputController : MonoBehaviour
         Debug.Log($"puntoDisparo: {puntoDisparo.name} | pos: {puntoDisparo.transform.position} | jugador: {transform.position}", puntoDisparo);
 
         Collider2D[] Coll = Physics2D.OverlapCircleAll(puntoDisparo.transform.position, AttackRadius);
-        
+
         GameObject bullet = Instantiate(balaMetalicaPrefab, puntoDisparo.transform.position, Quaternion.identity);
         bullet.GetComponent<Rigidbody2D>().linearVelocity = aimDir * bulletSpeed;
-    
 
+        if (mmfPlayer != null)
+        {
+            mmfPlayer.PlayFeedbacks();
+        }
 
         foreach (Collider2D coll in Coll)
         {
@@ -220,7 +226,6 @@ public class ClocksiniesterInputController : MonoBehaviour
 
     private void SpeedGear()
     {
-
         Collider2D[] Coll = Physics2D.OverlapCircleAll(transform.position, AttackRadius);
 
         foreach (Collider2D coll in Coll)
@@ -236,11 +241,7 @@ public class ClocksiniesterInputController : MonoBehaviour
     {
         if (collision.GetComponent<IDamageable>() != null)
         {
-            //->a
-            //->b
-            //->c
             OnCSHit?.Invoke();
         }
     }
-
 }
