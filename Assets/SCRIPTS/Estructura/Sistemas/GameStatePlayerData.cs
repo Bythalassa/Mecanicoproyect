@@ -22,7 +22,7 @@ public class GameStatePlayerData : MonoBehaviour
     private EstadoJuego Estado = EstadoJuego.Jugando;
 
     [Header("Vida compartida de los personajes")]
-    [SerializeField] private float vidaMaxima = 100f;
+    [SerializeField] private float vidaMaxima = 200f;
 
     //mandar actual jugador
     public event Action<ActualCharacter, Transform> OnPersonajeActualCambiado;
