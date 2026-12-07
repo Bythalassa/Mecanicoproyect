@@ -1,8 +1,7 @@
-/*
-    - [ ] y.Y*/
 
 using System;
 using UnityEngine;
+using MoreMountains.Feedbacks;
 
 public class BirdbotInputController : MonoBehaviour
 {
@@ -10,6 +9,11 @@ public class BirdbotInputController : MonoBehaviour
     public float speed = 13f;
     public float MoveInput;
     public float jumpForce = 6;
+
+    [Header("Sonido de vuelo")]
+    [SerializeField] private MMF_Player sonidoVuelo;
+
+    private bool sonidoVueloActivo = false;
 
     private Rigidbody2D rb;
 
@@ -22,7 +26,6 @@ public class BirdbotInputController : MonoBehaviour
         InputBirdbotController.FlyAway += FinishRide;
         InputBirdbotController.Jump += OnJump;
         ManagerInputController.BirdAppears += BirdAppearsDos;
-
     }
 
     private void OnDisable()
@@ -31,6 +34,12 @@ public class BirdbotInputController : MonoBehaviour
         InputBirdbotController.FlyAway -= FinishRide;
         InputBirdbotController.Jump -= OnJump;
         ManagerInputController.BirdAppears -= BirdAppearsDos;
+
+        if (sonidoVuelo != null)
+        {
+            sonidoVuelo.StopFeedbacks();
+            sonidoVueloActivo = false;
+        }
     }
 
     private void Awake()
@@ -53,6 +62,11 @@ public class BirdbotInputController : MonoBehaviour
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0);
         rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
 
+        if (sonidoVuelo != null && !sonidoVueloActivo)
+        {
+            sonidoVuelo.PlayFeedbacks();
+            sonidoVueloActivo = true;
+        }
     }
 
     private void BirdAppearsDos()
@@ -62,7 +76,11 @@ public class BirdbotInputController : MonoBehaviour
 
     private void FinishRide()
     {
-
+        if (sonidoVuelo != null && sonidoVueloActivo)
+        {
+            sonidoVuelo.StopFeedbacks();
+            sonidoVueloActivo = false;
+        }
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -72,7 +90,4 @@ public class BirdbotInputController : MonoBehaviour
             OnHit?.Invoke();
         }
     }
-
 }
-
-

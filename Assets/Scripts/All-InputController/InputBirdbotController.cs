@@ -1,17 +1,17 @@
+
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class InputBirdbotController 
+public class InputBirdbotController
 {
     private static InputActionsGeneral inputs;
-    
+
     public static Action<Vector2> Fly;
     public static Action Jump;
     public static Action FlyAway;
-  
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     public static void Initialize()
     {
         inputs = new InputActionsGeneral();
@@ -21,7 +21,6 @@ public class InputBirdbotController
         inputs.Birdbot.Fly.canceled += OnFlyCanceled;
         inputs.Birdbot.Jump.performed += OnJumpPerformed;
         inputs.Birdbot.FinishRide.performed += OnFinishRidePerformed;
-
     }
 
     private static void OnFlyPerformed(InputAction.CallbackContext context)
@@ -44,5 +43,4 @@ public class InputBirdbotController
     {
         FlyAway?.Invoke();
     }
-
 }

@@ -10,6 +10,9 @@ public class SpeedGearHUD : MonoBehaviour
     [Header("Seguimiento del personaje")]
     [SerializeField] private Vector3 desplazamiento = new Vector3(0f, 3f, 0f);
 
+    [Header("Personaje que utiliza Speed Gear")]
+    [SerializeField] private GameObject segundoPersonaje;
+
     private ManagerInputController managerPersonajes;
     private Canvas canvasHUD;
 
@@ -54,19 +57,22 @@ public class SpeedGearHUD : MonoBehaviour
 
     private void LateUpdate()
     {
-        bool mostrarBarra = SpeedGearManager.EstaDesbloqueado;
-
-        if (canvasHUD != null && canvasHUD.enabled != mostrarBarra)
-        {
-            canvasHUD.enabled = mostrarBarra;
-        }
-
         if (managerPersonajes == null)
             return;
 
         GameObject personaje = managerPersonajes.PersonajeActivo;
 
-        if (personaje != null)
+        bool mostrarBarra =
+            SpeedGearManager.EstaDesbloqueado &&
+            segundoPersonaje != null &&
+            personaje == segundoPersonaje;
+
+        if (canvasHUD != null)
+        {
+            canvasHUD.enabled = mostrarBarra;
+        }
+
+        if (mostrarBarra && personaje != null)
         {
             transform.position = personaje.transform.position + desplazamiento;
         }
