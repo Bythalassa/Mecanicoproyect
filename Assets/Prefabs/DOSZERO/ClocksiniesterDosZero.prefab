@@ -287,7 +287,6 @@ GameObject:
   - component: {fileID: 1198794812634780683}
   - component: {fileID: 7241146381894210333}
   - component: {fileID: 7242175464510549409}
-  - component: {fileID: 5946248061428727917}
   - component: {fileID: 1747359758834329266}
   - component: {fileID: 2365631309024609979}
   - component: {fileID: 5686185651244969638}
@@ -295,7 +294,7 @@ GameObject:
   - component: {fileID: 6281689524053450337}
   - component: {fileID: 146800225834051469}
   m_Layer: 9
-  m_Name: Clocksiniester
+  m_Name: ClocksiniesterDosZero
   m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -398,7 +397,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClocksiniesterAnimatorController
   controller: {fileID: 7242175464510549409}
-  inputController: {fileID: 5946248061428727917}
+  inputController: {fileID: 0}
 --- !u!95 &7242175464510549409
 Animator:
   serializedVersion: 7
@@ -421,46 +420,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &5946248061428727917
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4613100013090872685}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f87cdafb04b7a8c4784e537ee0004355, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ClocksiniesterInputController
-  speed: 8
-  jumpForce: 19
-  punchForce: 22
-  isGrounded: 0
-  MoveInput: 0
-  groundCheck: {fileID: 7709869178101512205}
-  groundCheckRadius: 0.25
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 64
-  SpinForce: 20
-  headCollisiomPared: {fileID: 7128968217133946982}
-  ParedCheckRadius: 2
-  paredRodarLayer:
-    serializedVersion: 2
-    m_Bits: 32768
-  isParedNear: 0
-  jumpCutMultiplier: 2
-  puntoDisparo: {fileID: 5724883203279429272}
-  AttackRadius: 10
-  balaMetalicaPrefab: {fileID: 6551829015934130627, guid: d1bf1e4d106d4a944a09a1aef05dce19, type: 3}
-  bulletSpeed: 10
-  destructible:
-    serializedVersion: 2
-    m_Bits: 128
-  ImpactRadious: 1.75
-  offsetImpacto: {x: 0, y: 0}
-  escalarConTransform: 0
 --- !u!50 &1747359758834329266
 Rigidbody2D:
   serializedVersion: 5

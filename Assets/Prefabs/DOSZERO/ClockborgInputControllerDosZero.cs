@@ -4,7 +4,7 @@
 using System;
 using UnityEngine;
 
-public class ClockborgInputController : MonoBehaviour
+public class ClockborgInputControllerDosZero : MonoBehaviour
 {
     [Header("Movement")]
     public float speed = 8f;
@@ -55,7 +55,7 @@ public class ClockborgInputController : MonoBehaviour
     public static event Action OnCallBirdbot;
     // public static event Action OnDeath;
 
-    ClockborgAnimatorController ClockborgAnimatorController;
+  //  ClockborgAnimatorControllerDosZero ClockborgAnimatorController;
 
     private void OnEnable()
     {
@@ -88,7 +88,7 @@ public class ClockborgInputController : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-        ClockborgAnimatorController = GetComponent<ClockborgAnimatorController>();
+       // ClockborgAnimatorController = GetComponent<ClockborgAnimatorController>();
 
     }
     private void FixedUpdate()

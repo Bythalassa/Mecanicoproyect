@@ -260,7 +260,7 @@ GameObject:
   - component: {fileID: 8333914254703169154}
   - component: {fileID: 1660149476069373322}
   m_Layer: 0
-  m_Name: BirdBot
+  m_Name: BirdBotDosZero
   m_TagString: Birdbot
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

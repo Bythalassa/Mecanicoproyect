@@ -5,7 +5,7 @@ using System;
 using UnityEngine;
 
 
-public class ClocksiniesterInputController : MonoBehaviour
+public class ClocksiniesterInputControllerDosZero : MonoBehaviour
 {
     [Header("Movement")]
     public float speed = 8f;

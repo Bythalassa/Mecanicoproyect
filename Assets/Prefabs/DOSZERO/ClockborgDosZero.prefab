@@ -444,13 +444,12 @@ GameObject:
   - component: {fileID: 6199139337389403250}
   - component: {fileID: 4617891548072543379}
   - component: {fileID: 2191136329524598818}
-  - component: {fileID: 2305050385039958124}
   - component: {fileID: 1174863678047365929}
   - component: {fileID: 3131948197106025224}
   - component: {fileID: 4404269499110240586}
   - component: {fileID: 2908140684272628525}
   m_Layer: 0
-  m_Name: Clockborg
+  m_Name: ClockborgDosZero
   m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -546,7 +545,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClockborgAnimatorController
   controller: {fileID: 2191136329524598818}
-  inputController: {fileID: 2305050385039958124}
+  inputController: {fileID: 0}
 --- !u!95 &2191136329524598818
 Animator:
   serializedVersion: 7
@@ -569,42 +568,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &2305050385039958124
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7403900031951279003}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cf536c47f0b023549bcd1762a9507308, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ClockborgInputController
-  speed: 6
-  normaljumpForce: 19.5
-  PunchjumpForce: 24
-  IsOnLand: 0
-  MoveInput: 0
-  groundCheck: {fileID: 6709289014622518441}
-  groundCheckRadius: 0.15
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 64
-  jumpCutMultiplier: 0.1
-  SpinForce: 40
-  headCollisiomPared: {fileID: 3562428161062374685}
-  ParedCheckRadius: 2
-  paredRodarLayer:
-    serializedVersion: 2
-    m_Bits: 32768
-  isParedNear: 0
-  destructible:
-    serializedVersion: 2
-    m_Bits: 128
-  ImpactRadious: 1.75
-  offsetImpacto: {x: 0, y: 0}
-  escalarConTransform: 0
 --- !u!50 &1174863678047365929
 Rigidbody2D:
   serializedVersion: 5
