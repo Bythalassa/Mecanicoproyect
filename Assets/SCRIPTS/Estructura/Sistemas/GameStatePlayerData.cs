@@ -71,8 +71,6 @@ public class GameStatePlayerData : MonoBehaviour
         if (vidaActual < 0f)
             vidaActual = 0f;
 
-        Debug.Log("Vida compartida: " + vidaActual);
-
         OnVidaCambiada?.Invoke(ObtenerPorcentajeVida(personaje));
 
         if (vidaActual <= 0f)

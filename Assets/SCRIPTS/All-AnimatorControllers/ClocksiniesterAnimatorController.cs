@@ -89,6 +89,6 @@ public class ClocksiniesterAnimatorController : MonoBehaviour
     {
         if (controller == null) return;
 
-        controller.SetTrigger("OnHit");
+        controller.SetTrigger("OnCSHit");
     }
 }

@@ -1,6 +1,5 @@
 
 using UnityEngine;
-using UnityEngine.InputSystem;
 using MoreMountains.Feedbacks;
 
 public class VidaPlayer : MonoBehaviour, IDamageable
@@ -8,23 +7,12 @@ public class VidaPlayer : MonoBehaviour, IDamageable
     [Header("Personaje")]
     [SerializeField] private ActualCharacter personaje;
 
-    [Header("Daño")]
-    [SerializeField] private float danioPorImpacto = 10f;
-
     private MMF_Player mmfPlayer;
+
 
     private void Awake()
     {
         mmfPlayer = GetComponent<MMF_Player>();
-    }
-
-    private void Update()
-    {
-        // Prueba temporal: presionar T para recibir daño
-        if (Keyboard.current != null && Keyboard.current.tKey.wasPressedThisFrame)
-        {
-            TakeDamage();
-        }
     }
 
     private void OnEnable()
@@ -38,7 +26,7 @@ public class VidaPlayer : MonoBehaviour, IDamageable
         GameStatePlayerData.Instance.ActualizarCurrent(personaje, transform);
     }
 
-    public void TakeDamage()
+    public void TakeDamage(float danio)
     {
         if (GameStatePlayerData.Instance == null)
         {
@@ -54,6 +42,9 @@ public class VidaPlayer : MonoBehaviour, IDamageable
             mmfPlayer.PlayFeedbacks();
         }
 
-        GameStatePlayerData.Instance.RecibirDanio(personaje, danioPorImpacto);
+        GameStatePlayerData.Instance.RecibirDanio(personaje, danio);
+
+
+
     }
 }

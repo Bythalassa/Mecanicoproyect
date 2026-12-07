@@ -12,7 +12,7 @@ using UnityEngine;
 [RequireComponent(typeof(EnemyPatrol))]
 [RequireComponent(typeof(EnemySeparation))]
 
-public abstract class BaseEnemy : MonoBehaviour, IDamageable, ISlowdownable
+public abstract class BaseEnemy : MonoBehaviour, ISlowdownable
 {
     #region VARS
 

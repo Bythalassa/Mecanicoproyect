@@ -119,27 +119,22 @@ public class MiniBot : BaseEnemy
         switch (estado)
         {
             case EnemyStates.Idle:
-                Debug.Log("MiniBot en espera");
                 break;
 
             case EnemyStates.Born:
-                Debug.Log("MiniBot persiguiendo al Player");
                 break;
 
             case EnemyStates.FoundPlayer:
-                Debug.Log("MiniBot encontro al Player");
                 break;
 
             case EnemyStates.CycleAround:
                 IniciarPatrulla();
-                Debug.Log("MiniBot patrullando");
                 break;
 
             case EnemyStates.TakeDamage:
                 break;
 
             case EnemyStates.OnDeath:
-                Debug.Log("MiniBot destruido");
                 Destroy(gameObject);
                 break;
         }

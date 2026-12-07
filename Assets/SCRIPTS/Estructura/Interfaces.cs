@@ -1,8 +1,6 @@
 public interface IDamageable
 {        //ADD KNOCKBACKs
-    void TakeDamage(int damage)
-    {
-    } 
+    void TakeDamage(float damage);
 }
 
 public interface IInteractable
