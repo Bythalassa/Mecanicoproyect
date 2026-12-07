@@ -170,4 +170,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProyectilEnemigoSpeedGear2D
   datosProyectile: {fileID: 11400000, guid: b3e5131b03d59104ca5505e552e75188, type: 2}
+  capaEnemigos:
+    serializedVersion: 2
+    m_Bits: 2048
   direccion: {x: -1, y: 0}

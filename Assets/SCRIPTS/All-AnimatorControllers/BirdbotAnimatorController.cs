@@ -28,7 +28,6 @@ public class BirdbotAnimatorController : MonoBehaviour
         if (controller == null) return;
 
         controller.SetBool("IsBMoving", moveInput.x != 0);
-        Debug.Log("IsBMoving" + moveInput.x);
 
         GetComponent<SpriteRenderer>().flipX = moveInput.x == -1;
     }

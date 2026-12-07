@@ -12,7 +12,7 @@ using UnityEngine;
 [RequireComponent(typeof(EnemyPatrol))]
 [RequireComponent(typeof(EnemySeparation))]
 
-public abstract class BaseEnemy : MonoBehaviour, IDamageable, ISlowdownable
+public abstract class BaseEnemy : MonoBehaviour, ISlowdownable
 {
     #region VARS
 
@@ -77,7 +77,6 @@ public abstract class BaseEnemy : MonoBehaviour, IDamageable, ISlowdownable
 
     protected virtual void Start()
     {
-        // BuscarJugador();
         SwitchTo(EnemyStates.Idle);
     }
 
@@ -121,13 +120,12 @@ public abstract class BaseEnemy : MonoBehaviour, IDamageable, ISlowdownable
             vida.OnMuerte -= Death;
     }
 
-    protected void BuscarJugador(CharacterType characterType)
-    {
-        objetivo.AlCambiarPersonaje(characterType);
-    }
-
     protected float DistanciaAlJugador() => objetivo.Distancia();
-    protected void PerseguirJugador() => motor.PerseguirA(jugador.position, VelocidadBase);
+    protected void PerseguirJugador()
+    {
+        if (!objetivo.HayJugador) return;
+        motor.PerseguirA(jugador.position, VelocidadBase);
+    }
     protected void Mover(Vector2 direccion) => motor.Mover(direccion.x, VelocidadBase);
     protected void Detener() => motor.Detener();
     protected void Girar(float direccionX) => motor.Girar(direccionX);

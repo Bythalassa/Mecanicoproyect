@@ -31,7 +31,7 @@ public class BalaMetalica2D : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D otro)
     {
         // Evitamos que la bala choque con nuestro Player de prueba.
-        if (otro.GetComponentInParent<PlayerSteampunk2D>() != null)
+        if (otro.GetComponentInParent<VidaPlayer>() != null)
             return;
 
         otro.SendMessageUpwards(

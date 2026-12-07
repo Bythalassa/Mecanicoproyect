@@ -198,7 +198,7 @@ public class ClockborgInputController : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.GetComponent<IDamageable>() != null)
+        if (collision.GetComponent<ProyectilEnemigoSpeedGear2D>() != null)
         {
             OnHit?.Invoke();
         }

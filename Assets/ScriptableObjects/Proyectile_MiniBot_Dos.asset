@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d158300a36748444d84f00a7f18908e4, type: 3}
   m_Name: Proyectile_MiniBot_Dos
   m_EditorClassIdentifier: Assembly-CSharp::ProyectileSO
-  ProyectileSpeed: 12
+  ProyectileSpeed: 36
   Damage: 6

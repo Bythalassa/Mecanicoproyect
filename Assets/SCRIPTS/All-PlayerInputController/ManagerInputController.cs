@@ -31,7 +31,6 @@ public class ManagerInputController : MonoBehaviour
         if (InputManagerController.Current == CharacterType.Birdbot && !birdbotPrefab.activeSelf)
         {
             timer -= Time.deltaTime;
-            Debug.Log(timer);
 
             if (timer <= 0f)
             {

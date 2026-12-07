@@ -4,6 +4,8 @@ using UnityEngine;
 public class ProyectilEnemigoSpeedGear2D : MonoBehaviour, ISlowdownable
 {
     [SerializeField] private ProyectileSO datosProyectile;
+    [SerializeField] private LayerMask capaEnemigos;
+
 
     [Header("Movimiento del proyectil")]
     [SerializeField] private Vector2 direccion = Vector2.left;
@@ -51,25 +53,28 @@ public class ProyectilEnemigoSpeedGear2D : MonoBehaviour, ISlowdownable
     // DETECCION DEL IMPACTO
     private void OnTriggerEnter2D(Collider2D otro)
     {
+
         if (impactoRegistrado) return;
 
         // Solo las balas enemigas dañan al Player
-        if (!otro.transform.root.CompareTag("Player"))
-            return;
-
+        if (otro.gameObject.layer == capaEnemigos)
+        { 
+        return;
+        }
+    
         // Buscar la interfaz en el objeto impactado
         IDamageable objetivo =
             otro.GetComponentInParent<IDamageable>();
 
-        if (objetivo == null) return;
+        if (objetivo == null)
+        {
+            return;
+        }
 
         impactoRegistrado = true;
 
         // Ejecutar el daño mediante la interfaz
         objetivo.TakeDamage(datosProyectile.Damage);
-
-        Debug.Log("Daño aplicado mediante IDamageable");
-
         Destroy(gameObject);
     }
 

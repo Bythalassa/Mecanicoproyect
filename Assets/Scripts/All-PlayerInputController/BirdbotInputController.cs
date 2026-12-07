@@ -60,24 +60,15 @@ public class BirdbotInputController : MonoBehaviour
         BirdAppears2?.Invoke();
     }
 
-
     private void FinishRide()
     {
-        //que se mueva en una dirección hacia la derecha
-        
-
-
-
 
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.GetComponent<IDamageable>() != null)
+        if (collision.GetComponent<ProyectilEnemigoSpeedGear2D>() != null)
         {
-            //->a
-            //->b
-            //->c
             OnHit?.Invoke();
         }
     }

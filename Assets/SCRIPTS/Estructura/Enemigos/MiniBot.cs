@@ -1,6 +1,14 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
+/*Notas de debug para que el minibot ataque
+ 
+ 
+ 
+ */
+
+
+
 public class MiniBot : BaseEnemy
 {
     [Header("Componentes")]
@@ -41,16 +49,6 @@ public class MiniBot : BaseEnemy
             MiniBotIsMoving?.Invoke(movimiento);
         IniciarRecuperacion();
 
-        /*
-         *debug porque no lo detecta 
-Debugear el enlance que genera esa llamada
-
-
-1) MiniBot 
-2) BaseEnemy toma el script de objetivo = GetComponent<EnemyTarget>(); y de ahí accede al método Buscar en el script Enemy Target
-3) y la función buscar se da 
-recomendacion es hacer que el manager sea conciente de quien es el player actualmente y guarde ese dato
-*/
 
         if (jugador == null)
         {
@@ -74,6 +72,7 @@ recomendacion es hacer que el manager sea conciente de quien es el player actual
             case EnemyStates.Born:
                 if (distancia > Data.FollowDistance)
                 {
+
                     SwitchTo(EnemyStates.CycleAround);
                     Detener();
                     break;
@@ -101,11 +100,6 @@ recomendacion es hacer que el manager sea conciente de quien es el player actual
                 break;
 
             case EnemyStates.CycleAround:
-                if (distancia > Data.FollowDistance)
-                {
-                    SwitchTo(EnemyStates.Idle);
-                    break;
-                }
 
                 Patrullar();
 
@@ -125,27 +119,22 @@ recomendacion es hacer que el manager sea conciente de quien es el player actual
         switch (estado)
         {
             case EnemyStates.Idle:
-                Debug.Log("MiniBot en espera");
                 break;
 
             case EnemyStates.Born:
-                Debug.Log("MiniBot persiguiendo al Player");
                 break;
 
             case EnemyStates.FoundPlayer:
-                Debug.Log("MiniBot encontro al Player");
                 break;
 
             case EnemyStates.CycleAround:
                 IniciarPatrulla();
-                Debug.Log("MiniBot patrullando");
                 break;
 
             case EnemyStates.TakeDamage:
                 break;
 
             case EnemyStates.OnDeath:
-                Debug.Log("MiniBot destruido");
                 Destroy(gameObject);
                 break;
         }
@@ -177,7 +166,6 @@ recomendacion es hacer que el manager sea conciente de quien es el player actual
         }
 
         ataquesRealizados++;
-        Debug.Log(name + " disparo su ataque");
     }
 
     private void IntentarSaltar()

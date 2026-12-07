@@ -24,7 +24,12 @@ public class GameStatePlayerData : MonoBehaviour
     [Header("Vida compartida de los personajes")]
     [SerializeField] private float vidaMaxima = 100f;
 
+    //mandar actual jugador
+    public event Action<ActualCharacter, Transform> OnPersonajeActualCambiado;
+
     private float vidaActual;
+
+    public Transform JugadorTransform { get; private set; }
 
     public ActualCharacter PersonajeActivo { get; private set; }
         = ActualCharacter.ActualClockborg;
@@ -43,12 +48,16 @@ public class GameStatePlayerData : MonoBehaviour
         vidaActual = vidaMaxima;
     }
 
+    public void ActualizarCurrent(ActualCharacter personaje, Transform jugador)
+    {
+        PersonajeActivo = personaje;
+        JugadorTransform = jugador;
+        OnPersonajeActualCambiado?.Invoke(personaje,jugador);
+    }
+
     public void SeleccionarPersonaje(ActualCharacter personaje)
     {
         PersonajeActivo = personaje;
-
-        Debug.Log("Personaje activo: " + PersonajeActivo);
-
         OnVidaCambiada?.Invoke(ObtenerPorcentajeVida(personaje));
     }
 
@@ -61,8 +70,6 @@ public class GameStatePlayerData : MonoBehaviour
 
         if (vidaActual < 0f)
             vidaActual = 0f;
-
-        Debug.Log("Vida compartida: " + vidaActual);
 
         OnVidaCambiada?.Invoke(ObtenerPorcentajeVida(personaje));
 

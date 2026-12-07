@@ -4,7 +4,7 @@ using UnityEngine;
 public class ProyectileSO : ScriptableObject
 {
     public int ProyectileSpeed;
-    public int Damage;
+    public float Damage;
 
 }
 
