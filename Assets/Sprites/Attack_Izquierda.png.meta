@@ -1,5 +1,6 @@
+
 fileFormatVersion: 2
-guid: 362beaea8493c7445b7d22125177049c
+guid: 3e8d4ba892d1e6f4db4c9c7bc33b735f
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -116,7 +117,7 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -124,7 +125,7 @@ TextureImporter:
       spriteID: 62ab527593c34d250800000000000000
       internalID: 5968461623145642534
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
@@ -138,7 +139,7 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -146,7 +147,7 @@ TextureImporter:
       spriteID: ac0b04a8dc5a2f040800000000000000
       internalID: 4679985264997740746
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
@@ -160,7 +161,7 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -168,17 +169,17 @@ TextureImporter:
       spriteID: bbee927138217de70800000000000000
       internalID: 9139794323010350779
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     outline: []
-    customData: 
+    customData:
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID:
     internalID: 0
     vertices: []
-    indices: 
+    indices:
     edges: []
     weights: []
     secondaryTextures: []
@@ -188,8 +189,8 @@ TextureImporter:
       Attack_Izquierda_0: 5968461623145642534
       Attack_Izquierda_1: 4679985264997740746
       Attack_Izquierda_2: 9139794323010350779
-  mipmapLimitGroupName: 
+  mipmapLimitGroupName:
   pSDRemoveMatte: 0
-  userData: 
-  assetBundleName: 
-  assetBundleVariant: 
+  userData:
+  assetBundleName:
+  assetBundleVariant:
