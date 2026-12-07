@@ -32,6 +32,13 @@ public class ClockborgInputController : MonoBehaviour
     [SerializeField] private bool escalarConTransform = false;
     private bool canBreak;
 
+    [Header("Pared Check")]
+    [SerializeField] private Transform headCollisiomPared;
+    [SerializeField] private float ParedCheckRadius = 2f;
+    [SerializeField] private LayerMask paredRodarLayer;
+    public bool isParedNear;
+    private bool canPunchImpulse = true;
+
     [Header("Audio Punch Impulse")]
     [SerializeField] private MMF_Player punchImpulseFeedback;
 
@@ -96,8 +103,13 @@ public class ClockborgInputController : MonoBehaviour
             rb.AddForce(new Vector2(MoveInput * SpinForce, 0f), ForceMode2D.Force);
 
         bool grounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
+        Collider2D hitPared = Physics2D.OverlapCircle(headCollisiomPared.position, ParedCheckRadius, paredRodarLayer);
 
-        /*Collider2D Physics2D.OverlapCircle(Vector2 punto, float radio, LayerMask capas);*/
+        isParedNear = hitPared != null;
+        canPunchImpulse = !isParedNear;
+
+        if (grounded)
+            airPunchUsed = false;
 
         if (grounded != IsOnLand)
         {
@@ -107,7 +119,7 @@ public class ClockborgInputController : MonoBehaviour
                 airPunchUsed = false;
 
             OnLand?.Invoke(grounded);
-        }
+        }  
 
         if (canBreak)
         {
@@ -122,6 +134,7 @@ public class ClockborgInputController : MonoBehaviour
 
     private void Jump()
     {
+        if (!canPunchImpulse) return;
         if (!IsOnLand) return;
 
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0);
@@ -135,10 +148,11 @@ public class ClockborgInputController : MonoBehaviour
 
     private void PunchImpulse()
     {
-        canBreak = true;
-
+        Debug.Log($"Punch | pared: {(isParedNear ? "SÍ" : "no")} | suelo: {IsOnLand} | airUsed: {airPunchUsed}");
+        if (!canPunchImpulse) return;
         if (!IsOnLand && airPunchUsed) return;
         if (!IsOnLand) airPunchUsed = true;
+        canBreak = true;
 
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0);
         rb.AddForce(Vector2.up * PunchjumpForce, ForceMode2D.Impulse);
@@ -156,8 +170,7 @@ public class ClockborgInputController : MonoBehaviour
 
     private void Spin()
     {
-        Debug.Log("SPIN ON");
-        canBreak = true;
+
         canSpin = true;
 
         if (rollFeedback != null)
@@ -170,10 +183,8 @@ public class ClockborgInputController : MonoBehaviour
 
     private void StopSpinAnimation()
     {
-        Debug.Log("SPIN OFF");
-        canSpin = false;
-        canBreak = false;
 
+        canSpin = false;
         if (rollFeedback != null)
         {
             rollFeedback.StopFeedbacks();
@@ -191,6 +202,7 @@ public class ClockborgInputController : MonoBehaviour
     {
         foreach (Collider2D coll in Physics2D.OverlapCircleAll(CentroImpacto, RadioReal, destructible))
         {
+
             IBreakWall muro = coll.GetComponentInParent<IBreakWall>();
             if (muro != null) muro.AttackWall();
         }

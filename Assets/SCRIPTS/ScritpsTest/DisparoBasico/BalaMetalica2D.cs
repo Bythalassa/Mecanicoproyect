@@ -30,16 +30,17 @@ public class BalaMetalica2D : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D otro)
     {
-        // Evitamos que la bala choque con nuestro Player de prueba.
+        Debug.Log($"[BalaMetalica] Tocó: {otro.name} | capa: {LayerMask.LayerToName(otro.gameObject.layer)}");
+
+        // No dañar al player
         if (otro.GetComponentInParent<VidaPlayer>() != null)
             return;
 
-        otro.SendMessageUpwards(
-            "RecibirDanio",
-            danio,
-            SendMessageOptions.DontRequireReceiver
-        );
+        IDamageable objetivo = otro.GetComponentInParent<IDamageable>();
+        if (objetivo == null) return;
 
+        Debug.Log($"[BalaMetalica] Daño {danio} a {otro.name}");
+        objetivo.TakeDamage(danio);
         Destroy(gameObject);
     }
 }

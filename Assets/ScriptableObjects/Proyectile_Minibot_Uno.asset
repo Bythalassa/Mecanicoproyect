@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Proyectile_Minibot_Uno
   m_EditorClassIdentifier: Assembly-CSharp::ProyectileSO
   ProyectileSpeed: 18
-  Damage: 8
+  Damage: 1

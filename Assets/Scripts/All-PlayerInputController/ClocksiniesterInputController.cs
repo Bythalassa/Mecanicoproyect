@@ -15,7 +15,7 @@ public class ClocksiniesterInputController : MonoBehaviour
     public float MoveInput;
 
     [SerializeField] private Transform groundCheck;
-    [SerializeField] private float groundCheckRadius = 0.15f;
+    [SerializeField] private float groundCheckRadius = 2f;
     [SerializeField] private LayerMask groundLayer;
 
     [Header("Spin")]
@@ -53,6 +53,14 @@ public class ClocksiniesterInputController : MonoBehaviour
     [SerializeField] private Vector2 offsetImpacto = Vector2.zero;
     [SerializeField] private bool escalarConTransform = false;
     private bool canBreak;
+
+    [Header("Pared Check")]
+    [SerializeField] private Transform headCollisiomPared;
+    [SerializeField] private float ParedCheckRadius = 2f;
+
+    [SerializeField] private LayerMask paredRodarLayer;
+    public bool isParedNear;
+    private bool canPunchImpulse = true;
 
     private Vector2 CentroImpacto => (Vector2)transform.position + offsetImpacto;
 
@@ -102,6 +110,9 @@ public class ClocksiniesterInputController : MonoBehaviour
 
         bool grounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
 
+        Collider2D hitPared = Physics2D.OverlapCircle(headCollisiomPared.position, ParedCheckRadius, paredRodarLayer);
+        bool Parednear = hitPared != null;
+
         if (grounded != isGrounded)
         {
             isGrounded = grounded;
@@ -110,6 +121,13 @@ public class ClocksiniesterInputController : MonoBehaviour
                 airPunchUsed = false;
 
             OnGround?.Invoke(grounded);
+        }
+
+        if (Parednear != isParedNear)
+        {
+            isParedNear = Parednear;
+            canPunchImpulse = !isParedNear;
+            //canPunchImpulse es true si !isParedNear
         }
 
         if (canBreak)
@@ -125,6 +143,7 @@ public class ClocksiniesterInputController : MonoBehaviour
 
     private void Jump()
     {
+        if (!canPunchImpulse) return;
         if (!isGrounded) return;
 
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0);
@@ -138,6 +157,8 @@ public class ClocksiniesterInputController : MonoBehaviour
 
     private void PunchImpulse()
     {
+
+        if (!canPunchImpulse) return;
         if (!isGrounded && airPunchUsed) return;
         if (!isGrounded) airPunchUsed = true;
 
@@ -160,7 +181,6 @@ public class ClocksiniesterInputController : MonoBehaviour
     {
         canSpin2 = true;
         rb.AddForce(new Vector2(MoveInput * SpinForce, 5f), ForceMode2D.Force);
-        canBreak = true;
 
         if (rollFeedback != null)
         {
@@ -173,7 +193,6 @@ public class ClocksiniesterInputController : MonoBehaviour
     private void StopSpinAnimation()
     {
         canSpin2 = false;
-        canBreak = false;
 
         if (rollFeedback != null)
         {

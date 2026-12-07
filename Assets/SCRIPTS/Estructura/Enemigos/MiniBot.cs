@@ -132,6 +132,8 @@ public class MiniBot : BaseEnemy
                 break;
 
             case EnemyStates.TakeDamage:
+
+
                 break;
 
             case EnemyStates.OnDeath:

@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Proyectile_MiniBot_Dos
   m_EditorClassIdentifier: Assembly-CSharp::ProyectileSO
   ProyectileSpeed: 36
-  Damage: 6
+  Damage: 1

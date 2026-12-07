@@ -23,7 +23,7 @@ TagManager:
   - plataformaColgable
   - plataformaVertical
   - ignoreColission
-  - 
+  - ParedRodar
   - 
   - 
   - 
@@ -64,6 +64,9 @@ TagManager:
     locked: 0
   - name: PlataformaVertical
     uniqueID: 2256324875
+    locked: 0
+  - name: New Layer 8
+    uniqueID: 1678404847
     locked: 0
   m_RenderingLayers:
   - Default

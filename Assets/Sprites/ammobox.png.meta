@@ -1,0 +1,301 @@
+fileFormatVersion: 2
+guid: a262acc1fde058943bb90d66736a500c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 683276049979052031
+    second: ammobox_0
+  - first:
+      213: 6399489928003827781
+    second: ammobox_1
+  - first:
+      213: 6735543108456835638
+    second: ammobox_2
+  - first:
+      213: -7208725894616741333
+    second: ammobox_3
+  - first:
+      213: -2383864652725091473
+    second: ammobox_4
+  - first:
+      213: 7478197245871691033
+    second: ammobox_5
+  - first:
+      213: 3980252895594428243
+    second: ammobox_6
+  - first:
+      213: 4034692982163119872
+    second: ammobox_7
+  - first:
+      213: -6733281218307497312
+    second: ammobox_8
+  - first:
+      213: 2680790080520874505
+    second: ammobox_9
+  - first:
+      213: -5828390966632181183
+    second: ammobox_10
+  - first:
+      213: -1541374991681927216
+    second: ammobox_11
+  - first:
+      213: 6470613123502151253
+    second: ammobox_12
+  - first:
+      213: -830164751597437113
+    second: ammobox_13
+  - first:
+      213: 8481862559077210465
+    second: ammobox_14
+  - first:
+      213: 4860520943790081571
+    second: ammobox_15
+  - first:
+      213: 664323902046625519
+    second: ammobox_16
+  - first:
+      213: 7168348116185102620
+    second: ammobox_17
+  - first:
+      213: 652628069912060786
+    second: ammobox_18
+  - first:
+      213: -6055198627228317140
+    second: ammobox_19
+  - first:
+      213: 1546564502826891429
+    second: ammobox_20
+  - first:
+      213: 2268848947570202807
+    second: ammobox_21
+  - first:
+      213: -5977175060579288583
+    second: ammobox_22
+  - first:
+      213: 7554535119460988159
+    second: ammobox_23
+  - first:
+      213: -2917919016835411276
+    second: ammobox_24
+  - first:
+      213: -2312402055424814143
+    second: ammobox_25
+  - first:
+      213: -2296272904813673345
+    second: ammobox_26
+  - first:
+      213: 1128990609460365535
+    second: ammobox_27
+  - first:
+      213: -1695596401534252753
+    second: ammobox_28
+  - first:
+      213: 4871181229419582677
+    second: ammobox_29
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 180
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ammobox_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 543
+        height: 724
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fff888282fb7b7900800000000000000
+      internalID: 683276049979052031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ammobox_1
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 0
+        width: 543
+        height: 724
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 548bb5efe2e8fc850800000000000000
+      internalID: 6399489928003827781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ammobox_2
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 0
+        width: 543
+        height: 724
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63a66ec45c4797d50800000000000000
+      internalID: 6735543108456835638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ammobox_3
+      rect:
+        serializedVersion: 2
+        x: 1629
+        y: 0
+        width: 543
+        height: 724
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2a85380ef575fb90800000000000000
+      internalID: -7208725894616741333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 946877f4314fa6949b9e0d7fb46a2c9c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":4.0,"y":1.0},"gridSpriteSize":{"x":543.0,"y":724.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      ammobox_0: 683276049979052031
+      ammobox_1: 6399489928003827781
+      ammobox_2: 6735543108456835638
+      ammobox_3: -7208725894616741333
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

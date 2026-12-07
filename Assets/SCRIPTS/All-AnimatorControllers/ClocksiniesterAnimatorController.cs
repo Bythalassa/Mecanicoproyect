@@ -4,6 +4,11 @@ using UnityEngine;
 public class ClocksiniesterAnimatorController : MonoBehaviour
 {
     public Animator controller;
+    [SerializeField] private ClocksiniesterInputController inputController;
+    private void Update()
+    {
+        controller.SetBool("IsParedNear", inputController.isParedNear);
+    }
 
     private void OnEnable()
     {
@@ -38,6 +43,12 @@ public class ClocksiniesterAnimatorController : MonoBehaviour
 
     private void PlayMoveAnimation(Vector2 moveInput)
     {
+        if (inputController.isParedNear)
+        {
+            controller.SetBool("IsCSMoving", false);
+            return;
+        }
+
         if (controller == null) return;
 
         controller.SetBool("IsCSMoving", moveInput.x != 0);
@@ -52,6 +63,7 @@ public class ClocksiniesterAnimatorController : MonoBehaviour
 
     private void PlayJumpAnimation()
     {
+        if (inputController.isParedNear) return;
         if (controller == null) return;
 
         controller.SetTrigger("OnJump");
@@ -59,6 +71,7 @@ public class ClocksiniesterAnimatorController : MonoBehaviour
 
     private void PlayPunchImpulseAnimation()
     {
+        if (inputController.isParedNear) return;
         if (controller == null) return;
 
         controller.SetTrigger("OnCSPunchImpulse");

@@ -5,6 +5,12 @@ using UnityEngine;
 public class ClockborgAnimatorController : MonoBehaviour
 {
     public Animator controller;
+    [SerializeField] private ClockborgInputController inputController;
+
+    private void Update()
+    {
+        controller.SetBool("IsParedNear", inputController.isParedNear);
+    }
 
     private void OnEnable()
     {
@@ -36,6 +42,12 @@ public class ClockborgAnimatorController : MonoBehaviour
 
     private void PlayMoveAnimation(Vector2 moveInput)
     {
+        if (inputController.isParedNear)
+        {
+            controller.SetBool("IsMoving", false);
+            return;
+        }
+
         if (controller == null) return;
 
         controller.SetBool("IsMoving", moveInput.x != 0);
@@ -45,12 +57,14 @@ public class ClockborgAnimatorController : MonoBehaviour
 
     private void PlayJumpAnimation()
     {
+        if (inputController.isParedNear) return;
         if (controller == null) return;
         controller.SetTrigger("OnJump");
     }
 
     private void PlayPunchJumpAnimation()
     {
+        if (inputController.isParedNear) return;
         if (controller == null) return;
         controller.SetTrigger("OnCBPunchImpulse");
     }
