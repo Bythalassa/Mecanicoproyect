@@ -13,7 +13,7 @@ public class ClocksiniesterAnimatorController : MonoBehaviour
         InputClocksiniesterController.OnPunchImpulse += PlayPunchImpulseAnimation;
         ClocksiniesterInputController.OnCSSpin += PlaySpinAnimation;
         InputClocksiniesterController.OnAttack += PlayAttackAnimation;
-        InputClocksiniesterController.OnSpeedGear += PlaySpeedGearAnimation;
+        SpeedGearManager.OnSpeedGearCambiado += PlaySpeedGearAnimation;
         ClocksiniesterInputController.OnCSHit += PlayHitAnimation;
     }
 
@@ -25,7 +25,7 @@ public class ClocksiniesterAnimatorController : MonoBehaviour
         InputClocksiniesterController.OnPunchImpulse -= PlayPunchImpulseAnimation;
         ClocksiniesterInputController.OnCSSpin -= PlaySpinAnimation;
         InputClocksiniesterController.OnAttack -= PlayAttackAnimation;
-        InputClocksiniesterController.OnSpeedGear -= PlaySpeedGearAnimation;
+        SpeedGearManager.OnSpeedGearCambiado -= PlaySpeedGearAnimation;
         ClocksiniesterInputController.OnCSHit -= PlayHitAnimation;
     }
 
@@ -78,9 +78,9 @@ public class ClocksiniesterAnimatorController : MonoBehaviour
         controller.SetTrigger("OnAttack");
     }
 
-    private void PlaySpeedGearAnimation()
+    private void PlaySpeedGearAnimation(bool estaActivo)
     {
-        if (controller == null) return;
+        if (controller == null || !estaActivo) return;
 
         controller.SetTrigger("OnSpeedGear");
     }

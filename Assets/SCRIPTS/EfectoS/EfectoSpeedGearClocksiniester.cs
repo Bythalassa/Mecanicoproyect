@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using MoreMountains.Feedbacks;
 
@@ -12,16 +13,19 @@ public class EfectoSpeedGearClocksiniester : MonoBehaviour
 
     private void OnEnable()
     {
-        InputClocksiniesterController.OnSpeedGear += ReproducirEfecto;
+        SpeedGearManager.OnSpeedGearCambiado += ReproducirEfecto;
     }
 
     private void OnDisable()
     {
-        InputClocksiniesterController.OnSpeedGear -= ReproducirEfecto;
+        SpeedGearManager.OnSpeedGearCambiado -= ReproducirEfecto;
     }
 
-    private void ReproducirEfecto()
+    private void ReproducirEfecto(bool estaActivo)
     {
+        if (!estaActivo)
+            return;
+
         if (efectoSpeedGear != null)
         {
             efectoSpeedGear.PlayFeedbacks();

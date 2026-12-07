@@ -10,6 +10,11 @@ public class ManagerInputController : MonoBehaviour
 
     private GameObject current;
 
+    public GameObject PersonajeActivo
+    {
+        get { return current; }
+    }
+
     [Header("Countdown Delay BirdOnEnable")]
     private float DelaySpawn = 1.5f;
     private float timer;
